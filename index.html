@@ -24,11 +24,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "IBM Plex Sans
 main{max-width:760px;margin:0 auto;padding:16px 14px 40px;display:grid;gap:14px}
 h1{font-size:22px;margin:4px 0 2px;font-weight:600}
 h2{font-size:16px;margin:0 0 10px;font-weight:600}
-h3{font-size:13px;margin:12px 0 0;font-weight:600;color:var(--mut)}
+h3{font-size:13px;margin:14px 0 0;font-weight:600;color:var(--mut)}
 .s{color:var(--mut);margin:0;font-size:14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
 .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.nav b{font-size:16px;text-transform:capitalize}
+.nav b{font-size:16px}.nav b::first-letter{text-transform:uppercase}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 .ic{background:none;border:1px solid var(--bd);border-radius:8px;width:38px;height:34px;font-size:18px}
@@ -36,7 +36,7 @@ button{cursor:pointer}
 .wd{font-size:12px;color:var(--mut);text-align:center;padding-bottom:2px}
 .d{position:relative;min-height:56px;border:1px solid var(--bd);border-radius:6px;background:var(--card);padding:4px 3px 3px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border-top:4px solid var(--F)}
 .d.T{border-top-color:var(--T)}.d.N{border-top-color:var(--N)}.d.M{border-top-color:var(--M)}
-.d.out{opacity:.4}.d.sel{outline:2px solid var(--acc)}.d.hoje .n{font-weight:700;color:var(--acc)}
+.d.out{opacity:.4}.d.dim{opacity:.2}.d.sel{outline:2px solid var(--acc)}.d.hoje .n{font-weight:700;color:var(--acc)}
 .n{font-size:13px}.t{font-size:10.5px;color:var(--mut);line-height:1.1}
 .dots{position:absolute;right:4px;top:6px;display:flex;gap:2px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}.dot.x{background:var(--bad)}.dot.p{background:var(--par)}
@@ -50,19 +50,27 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 input[type=text],input[type=time],input[type=date],input[type=number],select{width:100%;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--bg);min-height:38px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dt{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.dt2{display:grid;grid-template-columns:2fr 3fr;gap:10px}
 .wk{display:flex;flex-wrap:wrap;gap:6px}
 .wk label{margin:0;display:flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:16px;padding:4px 10px;color:var(--fg);font-size:13px}
 .go{margin-top:14px;background:var(--acc);color:var(--card);border:0;border-radius:8px;padding:10px 16px;font-weight:600;width:100%}
 .ev{border-top:1px solid var(--bd);padding:10px 0}.ev:first-child{border-top:0}
 .ev header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.acts{display:flex;gap:12px;white-space:nowrap}
 .ev b{font-weight:600}.bad{color:var(--bad)}.ok{color:var(--ok)}.par{color:var(--par)}
 .st{font-weight:600}
 .ln{margin-top:4px;font-size:14px}
-.del{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px}
+.hr{margin-top:8px;font-size:14px}
+.del{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;padding:2px 0}
 details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 #res{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}
 #res:empty{display:none}
+.cy{border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-top:8px}
+.cyh{display:flex;justify-content:space-between;align-items:center}
+.cyg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cyg label{margin:6px 0 3px;font-size:12px}
+.cyg input{padding:8px 6px;text-align:center}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
@@ -73,9 +81,14 @@ ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 <p class="s" id="intro"></p>
 </header>
 
+<section class="card" id="home" aria-live="polite"></section>
+
 <section class="card">
 <div class="nav"><button class="ic" id="pv" aria-label="Mês anterior">‹</button><b id="mt"></b><button class="ic" id="nx" aria-label="Próximo mês">›</button></div>
-<div class="g" id="wd"></div>
+<div id="fbar"></div>
+<p class="s" id="fcnt" style="margin:8px 0 0"></p>
+<div id="lst" style="margin-top:6px"></div>
+<div class="g" id="wd" style="margin-top:10px"></div>
 <div class="g" id="cal"></div>
 <div class="lg">
 <span><i style="background:var(--T)"></i>16h–00h</span><span><i style="background:var(--N)"></i>00h–08h</span><span><i style="background:var(--M)"></i>08h–16h</span><span><i style="background:var(--F)"></i>Folga</span>
@@ -85,7 +98,7 @@ ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 </section>
 
 <section class="card">
-<h2>Novo evento</h2>
+<h2 id="fh">Novo evento</h2>
 <div class="row" style="margin-top:0">
 <button class="chip on" id="m-once" type="button">Data específica ou viagem</button>
 <button class="chip" id="m-rec" type="button">Recorrente</button>
@@ -114,6 +127,7 @@ ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 </div>
 
 <button class="go" id="add" type="button">Adicionar e ver resultado</button>
+<div style="text-align:center;margin-top:6px"><button class="del" id="cancel" type="button" hidden>Cancelar edição</button></div>
 <p class="s" id="err" style="color:var(--bad);margin-top:8px"></p>
 <div id="res" aria-live="polite"></div>
 </section>
@@ -128,27 +142,41 @@ ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 <label for="prep">Tempo para se arrumar antes de pegar o ônibus (minutos)</label>
 <input type="number" id="prep" min="0" max="300" step="5" inputmode="numeric">
 <p class="s" style="margin-top:6px">Esse tempo conta só antes do turno. Depois do turno contam 1h até chegar em casa.</p>
+
+<h3>Minha escala</h3>
+<div class="two"><div><label for="letra">Minha letra</label>
+<select id="letra"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div><div></div></div>
+<label for="acy">Início da escala: este ciclo começa nesta data</label>
+<div class="dt2"><select id="acy" aria-label="Ciclo"></select><input type="date" id="adt" aria-label="Data em que o ciclo começa"></div>
+<p class="s" style="margin-top:6px">A sequência de ciclos se repete para a frente e para trás a partir dessa data. Se a escala mudar, ajuste aqui.</p>
+
+<h3>Ciclos</h3>
+<p class="s">Quantos dias de cada turno em cada ciclo. A viradinha (1 dia sem turno entre o 16h–00h e o 00h–08h) entra sozinha.</p>
+<div id="cyc"></div>
+<div class="row"><button class="chip" id="addcy" type="button">Adicionar ciclo</button><button class="chip" id="clrov" type="button" hidden>Limpar ajustes manuais de dias</button></div>
+<p class="s" id="cysum" style="margin-top:8px"></p>
+<p class="s" id="cymsg" style="color:var(--bad)"></p>
 </section>
 </main>
 
 <script>
 const $ = s => document.querySelector(s);
 const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
-const REF = new Date(2026, 11, 4);
-const CY = [{T:3,N:2,M:2,F:4},{T:2,N:3,M:2,F:4},{T:2,N:2,M:3,F:3}];
 const NAME = {T:"16h–00h",N:"00h–08h",M:"08h–16h",F:"Folga",V:"Folga (viradinha)"};
 const HRS = {T:[960,1440],N:[0,480],M:[480,960]};
 const BUS = 75, POS = 60, HORIZON = 190, DAY = 86400000;
-let cfg = {prep:45};
+const ci = v => Math.min(30, Math.max(0, Math.round(Number(v)) || 0));
+const cyLen = c => c.T+c.N+c.M+c.F+((c.T>0 && c.N>0) ? 1 : 0);
+let cfg = {prep:45, letra:"C", cycles:[{T:3,N:2,M:2,F:4},{T:2,N:3,M:2,F:4},{T:2,N:2,M:3,F:3}], anchor:{cycle:1, date:"2026-12-04"}};
 const pre = () => BUS + cfg.prep;
 
 const pad = n => String(n).padStart(2,"0");
 const key = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const addD = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
 const fmt = m => { m = ((m%1440)+1440)%1440; return pad(Math.floor(m/60))+":"+pad(m%60); };
 const mins = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dur = m => { const h = Math.floor(m/60), r = m%60; return h ? (r ? h+"h"+pad(r) : h+"h") : r+" min"; };
+const mod = (a,n) => ((a%n)+n)%n;
 // índice de dia (dias desde 1970) para fazer contas em minutos absolutos
 const idxOf = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/DAY);
 const idxOfIso = s => { const [y,m,d] = s.split("-").map(Number); return Math.floor(Date.UTC(y,m-1,d)/DAY); };
@@ -156,25 +184,21 @@ const isoOf = i => new Date(i*DAY).toISOString().slice(0,10);
 const dateOf = i => { const u = new Date(i*DAY); return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate()); };
 const dshortI = i => { const d = dateOf(i); return WD[d.getDay()]+" "+pad(d.getDate())+"/"+pad(d.getMonth()+1); };
 
-// escala automática: T, viradinha, N, M, folga; ciclos 1-2-3 se repetem
-const base = {};
-(function(){
-  let d = REF, i = 0; const end = addD(REF, 900);
-  while (d < end) {
-    const c = CY[i % 3];
-    for (const [k,n] of [["T",c.T],["V",1],["N",c.N],["M",c.M],["F",c.F]])
-      for (let j=0;j<n;j++){ base[key(d)] = k; d = addD(d,1); }
-    i++;
-  }
-})();
-
-let ov = {}, events = [], mode = "once";
+let ov = {}, events = [], mode = "once", editId = null;
+let fset = new Set(), evf = "all", listOn = false;
 let sel = key(new Date()), cur = new Date(); cur = new Date(cur.getFullYear(), cur.getMonth(), 1);
 try {
   ov = JSON.parse(localStorage.getItem("turnos_ov")||"{}");
   events = JSON.parse(localStorage.getItem("turnos_ev")||"[]");
   const c = JSON.parse(localStorage.getItem("turnos_cfg")||"{}");
   if (typeof c.prep === "number") cfg.prep = Math.min(300, Math.max(0, c.prep));
+  if (typeof c.letra === "string" && "ABCDE".includes(c.letra) && c.letra.length === 1) cfg.letra = c.letra;
+  if (Array.isArray(c.cycles) && c.cycles.length) {
+    const cl = c.cycles.map(x => ({T:ci(x.T), N:ci(x.N), M:ci(x.M), F:ci(x.F)}));
+    if (cl.every(x => cyLen(x) > 0)) cfg.cycles = cl;
+  }
+  if (c.anchor && /^\d{4}-\d{2}-\d{2}$/.test(c.anchor.date||"")) cfg.anchor = {cycle: Math.round(Number(c.anchor.cycle))||1, date: c.anchor.date};
+  cfg.anchor.cycle = Math.min(cfg.cycles.length, Math.max(1, cfg.anchor.cycle));
 } catch(e) {}
 events.forEach(e => { if (!e.kind) e.kind = "rec"; });
 const save = () => { try {
@@ -182,7 +206,24 @@ const save = () => { try {
   localStorage.setItem("turnos_ev", JSON.stringify(events));
   localStorage.setItem("turnos_cfg", JSON.stringify(cfg));
 } catch(e) {} };
-const shiftOf = k => ov[k] || base[k] || null;
+
+// ---------- escala a partir dos ciclos ----------
+// dentro de cada ciclo: 16h–00h, viradinha (se houver 16h–00h e 00h–08h), 00h–08h, 08h–16h, folga
+let PAT = [], STARTS = [];
+function rebuild() {
+  PAT = []; STARTS = [];
+  for (const c of cfg.cycles) {
+    STARTS.push(PAT.length);
+    for (let j=0;j<c.T;j++) PAT.push("T");
+    if (c.T > 0 && c.N > 0) PAT.push("V");
+    for (let j=0;j<c.N;j++) PAT.push("N");
+    for (let j=0;j<c.M;j++) PAT.push("M");
+    for (let j=0;j<c.F;j++) PAT.push("F");
+  }
+}
+const patCode = k => PAT.length ? PAT[mod(idxOfIso(k)-idxOfIso(cfg.anchor.date)+STARTS[cfg.anchor.cycle-1], PAT.length)] : null;
+const shiftOf = k => ov[k] || patCode(k) || null;
+rebuild();
 
 // ---------- núcleo: intervalos ocupados e avaliação de um evento ----------
 function busyList(i0, i1) {
@@ -230,7 +271,7 @@ function fmtSeg(a, b, wd) {
 const segs = (list, wd) => list.map(([a,b]) => fmtSeg(a,b,wd)).join(", ");
 const shNames = r => r.shifts.map(c => NAME[c]).join(" e ");
 
-// resultado em uma linha (lista do dia e ocorrências de eventos recorrentes)
+// resultado em uma linha (lista do dia, tela inicial e ocorrências de eventos recorrentes)
 function inlineRes(r) {
   if (r.status === "ok") return '<span class="ok st">consegue ir</span>';
   if (r.status === "bad") return '<span class="bad st">não consegue ir</span> (turno '+shNames(r)+")";
@@ -245,7 +286,7 @@ function fullRes(r) {
   if (r.status === "ok") h = '<div class="ln"><span class="ok st">Consegue ir.</span> Nenhum horário cai na sua janela de trabalho.</div>';
   else if (r.status === "bad") h = '<div class="ln"><span class="bad st">Não consegue ir.</span> Turno '+shNames(r)+" ocupa o evento inteiro.</div>"+rows("Ocupado:", r.blocked);
   else h = '<div class="ln"><span class="par st">Parcial.</span></div>'+rows("Consegue ir:", r.free)+rows("Não consegue:", r.blocked);
-  if (r.noSched) h += '<div class="ln s">Há dias neste período sem escala cadastrada (a escala começa em 04/12/2026).</div>';
+  if (r.noSched) h += '<div class="ln s">Há dias neste período sem escala.</div>';
   return h;
 }
 
@@ -272,19 +313,19 @@ function dayItems(i) {
   return out;
 }
 function evCard(ev) {
-  const del = '<button class="del" data-del="'+ev.id+'">Excluir</button>';
+  const acts = '<span class="acts"><button class="del" data-edit="'+ev.id+'">Editar</button><button class="del" data-del="'+ev.id+'">Excluir</button></span>';
   if (ev.kind === "once") {
     const [s,e] = onceSpan(ev), r = evalI(s,e);
-    return '<div class="ev"><header><div><b>'+esc(ev.title)+'</b><br><span class="s">'+fmtSeg(s,e,true)+"</span></div>"+del+"</header>"+fullRes(r)+"</div>";
+    return '<div class="ev"><header><div><b>'+esc(ev.title)+'</b><br><span class="s">'+fmtSeg(s,e,true)+"</span></div>"+acts+"</header>"+fullRes(r)+"</div>";
   }
-  const from = Math.max(idxOf(new Date()), idxOf(REF)), cnt = {ok:0, par:0, bad:0}, lines = [];
+  const from = idxOf(new Date()), cnt = {ok:0, par:0, bad:0}, lines = [];
   for (let i=from; i<from+HORIZON; i++) {
     if (!occursRec(ev, dateOf(i))) continue;
     const [s,e] = recSpan(ev, i), r = evalI(s,e); cnt[r.status]++;
     if (r.status !== "ok") lines.push("<li>"+dshortI(i)+" — "+inlineRes(r)+"</li>");
   }
   const rule = (ev.freq==="w" ? "Toda " : (ev.nth==="L"?"Última ":ev.nth+"ª ")) + ev.days.map(i=>WD[i]).join(", ") + (ev.freq==="m"?" do mês":"") + " · " + ev.start + "–" + ev.end;
-  return '<div class="ev"><header><div><b>'+esc(ev.title)+'</b><br><span class="s">'+rule+"</span></div>"+del+"</header>"
+  return '<div class="ev"><header><div><b>'+esc(ev.title)+'</b><br><span class="s">'+rule+"</span></div>"+acts+"</header>"
     + '<div class="ln"><span class="ok">'+cnt.ok+' consegue ir</span> · <span class="par">'+cnt.par+' parcial</span> · <span class="bad">'+cnt.bad+' não consegue</span> <span class="s">nos próximos 6 meses</span></div>'
     + (lines.length ? "<details><summary>Ver dias com conflito</summary><ul>"+lines.join("")+"</ul></details>" : "")
     + "</div>";
@@ -294,21 +335,89 @@ function evCard(ev) {
 function renderIntro() {
   $("#intro").textContent = "A janela de trabalho começa "+dur(pre())+" antes do turno ("+cfg.prep+" min para se arrumar + 1h15 de ônibus) e termina 1h depois dele. Eventos que cruzam essa janela são marcados.";
 }
+function renderHome() {
+  const now = new Date(), ti = idxOf(now), nowAbs = ti*1440 + now.getHours()*60 + now.getMinutes();
+  const when = m => { const d = Math.floor(m/1440); return (d===ti ? "hoje " : d===ti+1 ? "amanhã " : dshortI(d)+" ")+fmt(m); };
+  const bl = busyList(ti-1, ti+45);
+  const act = bl.find(b => b.s <= nowAbs && nowAbs < b.e), nxt = bl.find(b => b.s > nowAbs);
+  let st;
+  if (act) st = '<span class="par st">Na janela de trabalho</span> (turno '+act.c.map(c => NAME[c]).join(" e ")+"), até "+when(act.e)+".";
+  else if (nxt) st = '<span class="ok st">Fora do trabalho.</span> Começa a se arrumar '+when(nxt.s)+" (turno "+nxt.c.map(c => NAME[c]).join(" e ")+").";
+  else st = '<span class="ok st">Fora do trabalho.</span>';
+  const dayRow = (i, lab) => {
+    const c = shiftOf(isoOf(i));
+    let t = '<div class="hr"><b>'+lab+", "+dshortI(i)+"</b> — "+(c ? NAME[c] : "sem escala");
+    if (HRS[c]) { const [a,b] = HRS[c]; t += '<div class="s">Se arrumar '+fmt(a-pre())+" · ônibus "+fmt(a-BUS)+" · crachá "+fmt(a)+" · saída "+fmt(b)+" · em casa "+fmt(b+POS)+"</div>"; }
+    return t+"</div>";
+  };
+  const isF = i => { const c = shiftOf(isoOf(i)); return c === "F" || c === "V"; };
+  let fol = "";
+  for (let i=ti; i<ti+90; i++) if (isF(i)) {
+    let j = i; while (isF(j+1)) j++;
+    const n = j-i+1;
+    fol = i === ti ? "Em folga até "+dshortI(j) : "Próxima folga: "+dshortI(i)+(n>1 ? " a "+dshortI(j) : "")+" ("+n+(n>1 ? " dias" : " dia")+")";
+    break;
+  }
+  const seen = new Set(), up = [];
+  for (let i=ti; i<ti+30 && up.length<4; i++) for (const it of dayItems(i)) {
+    if (seen.has(it.ev.id)) continue;
+    const r = it.ev.kind === "once" ? evalI(...onceSpan(it.ev)) : it.r;
+    if (r.e <= nowAbs) continue;
+    seen.add(it.ev.id); up.push({ev: it.ev, r});
+  }
+  $("#home").innerHTML = '<h2>Agora <span class="s">· letra '+cfg.letra+"</span></h2>"
+    + '<div class="ln" style="margin-top:0">'+st+"</div>"
+    + dayRow(ti,"Hoje") + dayRow(ti+1,"Amanhã")
+    + (fol ? '<div class="ln"><b>'+fol+"</b></div>" : "")
+    + "<h3>Próximos eventos</h3>"
+    + (up.length ? "<ul>"+up.slice(0,4).map(x => "<li>"+(x.r.wd ? "" : dshortI(Math.floor(x.r.s/1440))+" ")+esc(x.ev.title)+" "+fmtSeg(x.r.s,x.r.e,x.r.wd)+" — "+inlineRes(x.r)+"</li>").join("")+"</ul>" : '<p class="s">Nenhum evento nos próximos 30 dias.</p>');
+}
 function renderCal() {
   $("#mt").textContent = cur.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
   const first = cur.getDay(), todayK = key(new Date());
   let h = "";
   for (let i=0;i<42;i++) {
-    const d = addD(cur, i-first), k = key(d), c = shiftOf(k);
+    const d = new Date(cur.getFullYear(), cur.getMonth(), 1+i-first), k = key(d), c = shiftOf(k);
     const out = d.getMonth() !== cur.getMonth();
     const dots = dayItems(idxOf(d)).map(x => '<span class="dot'+(x.r.status==="bad"?" x":x.r.status==="par"?" p":"")+'"></span>').join("");
-    h += '<button class="d '+(c==="V"?"F":(c||""))+(out?" out":"")+(k===sel?" sel":"")+(k===todayK?" hoje":"")+'" data-k="'+k+'"><span class="n">'+d.getDate()+'</span><span class="t">'+(c?(HRS[c]?NAME[c]:"folga"):"")+'</span><span class="dots">'+dots+'</span></button>';
+    h += '<button class="d '+(c==="V"?"F":(c||""))+(out?" out":"")+(fActive()&&!matches(k,idxOf(d))?" dim":"")+(k===sel?" sel":"")+(k===todayK?" hoje":"")+'" data-k="'+k+'"><span class="n">'+d.getDate()+'</span><span class="t">'+(c?(HRS[c]?NAME[c]:"folga"):"")+'</span><span class="dots">'+dots+'</span></button>';
   }
   $("#cal").innerHTML = h;
+  renderFlt();
+}
+// ---------- filtros do calendário ----------
+const fActive = () => fset.size > 0 || evf !== "all";
+function matches(k, i) {
+  const c = shiftOf(k);
+  if (fset.size && !(c && (fset.has(c) || (c === "V" && fset.has("F"))))) return false;
+  if (evf !== "all") { const n = dayItems(i).length; if (evf === "with" ? n === 0 : n > 0) return false; }
+  return true;
+}
+function renderFlt() {
+  const chip = (attr, val, label, on, title) => '<button type="button" class="chip'+(on?" on":"")+'" '+attr+'="'+val+'" aria-pressed="'+on+'"'+(title?' title="'+title+'"':"")+">"+label+"</button>";
+  $("#fbar").innerHTML =
+    '<div class="row" style="margin-top:0">'+[["T","16h–00h"],["N","00h–08h"],["M","08h–16h"],["F","Folga"],["V","Viradinha"]].map(([v,l]) => chip("data-f",v,l,fset.has(v),v==="F"?"Inclui a viradinha":"")).join("")+"</div>"
+    + '<div class="row">'+[["all","Todos"],["with","Com eventos"],["without","Sem eventos"]].map(([v,l]) => chip("data-e",v,l,evf===v)).join("")
+    + (fActive() ? '<button type="button" class="chip" data-act="clear">Limpar filtros</button>' : "")
+    + chip("data-act","list",listOn?"Ocultar lista":"Ver em lista",listOn)+"</div>";
+  const y = cur.getFullYear(), mo = cur.getMonth(), dm = new Date(y,mo+1,0).getDate(), hits = [];
+  for (let n=1; n<=dm; n++) { const d = new Date(y,mo,n), k = key(d), i = idxOf(d); if (matches(k,i)) hits.push({i, c: shiftOf(k)}); }
+  const mname = cur.toLocaleDateString("pt-BR",{month:"long"});
+  $("#fcnt").textContent = fActive() ? hits.length+(hits.length===1?" dia":" dias")+" em "+mname+" combinam com o filtro." : "";
+  let lh = "";
+  if (listOn) {
+    if (!hits.length) lh = '<p class="s">Nenhum dia neste mês.</p>';
+    else {
+      const runs = [];
+      for (const h of hits) { const l = runs[runs.length-1]; if (l && l.c === h.c && h.i === l.end+1) { l.end = h.i; l.n++; } else runs.push({c:h.c, start:h.i, end:h.i, n:1}); }
+      lh = "<ul>"+runs.map(r => "<li>"+dshortI(r.start)+(r.n>1?" a "+dshortI(r.end):"")+" — "+(r.c?NAME[r.c]:"sem escala")+(r.n>1?" ("+r.n+" dias)":"")+"</li>").join("")+"</ul>";
+    }
+  }
+  $("#lst").innerHTML = lh;
 }
 function renderDet() {
   const i = idxOfIso(sel), c = shiftOf(sel);
-  let h = "<b>"+dshortI(i)+"</b> · "+(c?NAME[c]:"sem escala (antes de 04/12/2026)");
+  let h = "<b>"+dshortI(i)+"</b> · "+(c?NAME[c]:"sem escala");
   if (HRS[c]) h += '<br><span class="s">Ocupado das '+fmt(HRS[c][0]-pre())+(HRS[c][0]-pre()<0?" (dia anterior)":"")+" às "+fmt(HRS[c][1]+POS)+(HRS[c][1]+POS>=1440?" (dia seguinte)":"")+"</span>";
   const items = dayItems(i);
   if (items.length) h += "<ul>"+items.map(x => "<li>"+esc(x.ev.title)+" "+fmtSeg(x.r.s,x.r.e,x.r.wd)+(x.part?" (parte do evento)":"")+" — "+inlineRes(x.r)+"</li>").join("")+"</ul>";
@@ -325,57 +434,127 @@ function renderEvs() {
   if (rec.length) h += (once.length ? "<h3>Recorrentes</h3>" : "") + rec.map(evCard).join("");
   $("#evs").innerHTML = h;
 }
-const all = () => { renderIntro(); renderCal(); renderDet(); renderEvs(); };
+function renderCfg() {
+  $("#prep").value = cfg.prep;
+  $("#letra").value = cfg.letra;
+  $("#acy").innerHTML = cfg.cycles.map((c,i) => '<option value="'+(i+1)+'"'+(cfg.anchor.cycle===i+1?" selected":"")+">Ciclo "+(i+1)+"</option>").join("");
+  $("#adt").value = cfg.anchor.date;
+  $("#cyc").innerHTML = cfg.cycles.map((c,i) => '<div class="cy"><div class="cyh"><b>Ciclo '+(i+1)+"</b>"+(cfg.cycles.length>1 ? '<button class="del" data-rm="'+i+'">Remover</button>' : "")+'</div><div class="cyg">'
+    + [["T","16h–00h"],["N","00h–08h"],["M","08h–16h"],["F","Folga"]].map(([k,l]) => '<div><label for="c'+i+k+'">'+l+'</label><input type="number" id="c'+i+k+'" data-cy="'+i+'" data-k="'+k+'" min="0" max="30" value="'+c[k]+'" inputmode="numeric"></div>').join("")
+    + "</div></div>").join("");
+  $("#cysum").textContent = cfg.cycles.map((c,i) => "Ciclo "+(i+1)+": "+cyLen(c)+" dias").join(" · ")+" · sequência completa: "+PAT.length+" dias";
+  const n = Object.keys(ov).length;
+  $("#clrov").hidden = !n; $("#clrov").textContent = "Limpar ajustes manuais de dias ("+n+")";
+}
+const all = () => { renderIntro(); renderHome(); renderCal(); renderDet(); renderEvs(); renderCfg(); };
 
-// ---------- formulário ----------
+// ---------- formulário de eventos ----------
 function setMode(m) {
   mode = m;
   $("#f-once").hidden = m !== "once"; $("#f-rec").hidden = m !== "rec";
   $("#m-once").classList.toggle("on", m === "once"); $("#m-rec").classList.toggle("on", m === "rec");
   $("#err").textContent = "";
 }
+function endEdit() {
+  editId = null; $("#fh").textContent = "Novo evento"; $("#add").textContent = "Adicionar e ver resultado"; $("#cancel").hidden = true;
+}
+function startEdit(id) {
+  const ev = events.find(x => String(x.id) === String(id)); if (!ev) return;
+  editId = ev.id; setMode(ev.kind === "once" ? "once" : "rec"); $("#ti").value = ev.title;
+  if (ev.kind === "once") { $("#sd").value = ev.sd; $("#st1").value = ev.st; $("#ed").value = ev.ed; $("#et1").value = ev.et; }
+  else {
+    $("#fq").value = ev.freq; $("#nthw").hidden = ev.freq !== "m"; $("#nth").value = ev.nth;
+    document.querySelectorAll("#wk input").forEach(i => { i.checked = ev.days.includes(Number(i.value)); });
+    $("#st").value = ev.start; $("#en").value = ev.end;
+  }
+  $("#fh").textContent = "Editar evento"; $("#add").textContent = "Salvar alterações"; $("#cancel").hidden = false; $("#res").innerHTML = "";
+  $("#ti").scrollIntoView({block:"center"}); $("#ti").focus();
+}
 $("#wd").innerHTML = WD.map(w => '<div class="wd">'+w+"</div>").join("");
 $("#wk").innerHTML = WD.map((w,i) => '<label><input type="checkbox" value="'+i+'">'+w+"</label>").join("");
 $("#sd").value = $("#ed").value = key(new Date());
-$("#prep").value = cfg.prep;
 $("#m-once").onclick = () => setMode("once");
 $("#m-rec").onclick = () => setMode("rec");
 $("#sd").onchange = () => { if (!$("#ed").value || $("#ed").value < $("#sd").value) $("#ed").value = $("#sd").value; };
 $("#pv").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()-1, 1); renderCal(); };
 $("#nx").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1); renderCal(); };
+$("#fbar").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.f) { fset.has(b.dataset.f) ? fset.delete(b.dataset.f) : fset.add(b.dataset.f); }
+  else if (b.dataset.e) evf = b.dataset.e;
+  else if (b.dataset.act === "clear") { fset.clear(); evf = "all"; }
+  else if (b.dataset.act === "list") listOn = !listOn;
+  renderCal();
+};
 $("#cal").onclick = e => { const b = e.target.closest(".d"); if (!b) return; sel = b.dataset.k; renderCal(); renderDet(); };
 $("#det").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; if (b.dataset.o) ov[sel] = b.dataset.o; else delete ov[sel]; save(); all(); };
 $("#fq").onchange = () => { $("#nthw").hidden = $("#fq").value !== "m"; };
-const onDel = e => { const b = e.target.closest("[data-del]"); if (!b) return; events = events.filter(x => String(x.id) !== b.dataset.del); save(); $("#res").innerHTML = ""; all(); };
-$("#evs").onclick = onDel; $("#res").onclick = onDel;
-$("#prep").onchange = () => {
-  const v = Math.round(Number($("#prep").value));
-  cfg.prep = Number.isFinite(v) ? Math.min(300, Math.max(0, v)) : 45;
-  $("#prep").value = cfg.prep; $("#res").innerHTML = ""; save(); all();
+const onAct = e => {
+  const d = e.target.closest("[data-del]"), ed = e.target.closest("[data-edit]");
+  if (ed) { startEdit(ed.dataset.edit); return; }
+  if (!d) return;
+  events = events.filter(x => String(x.id) !== d.dataset.del);
+  if (String(editId) === d.dataset.del) endEdit();
+  save(); $("#res").innerHTML = ""; all();
 };
+$("#evs").onclick = onAct; $("#res").onclick = onAct;
+$("#cancel").onclick = () => { endEdit(); $("#ti").value = ""; $("#err").textContent = ""; };
 $("#add").onclick = () => {
   const title = $("#ti").value.trim(), err = t => { $("#err").textContent = t; };
   if (!title) return err("Dê um nome ao evento.");
+  const id = editId || Date.now();
   let ev;
   if (mode === "once") {
     const sd = $("#sd").value, ed = $("#ed").value, st = $("#st1").value, et = $("#et1").value;
     if (!sd || !ed || !st || !et) return err("Informe a data e a hora de início e de fim.");
-    ev = {id: Date.now(), kind:"once", title, sd, st, ed, et};
+    ev = {id, kind:"once", title, sd, st, ed, et};
     const [s,e] = onceSpan(ev);
     if (e <= s) return err("O fim precisa ser depois do início.");
   } else {
     const days = [...document.querySelectorAll("#wk input:checked")].map(i => Number(i.value));
     if (!days.length) return err("Escolha pelo menos um dia da semana.");
     if (!$("#st").value || !$("#en").value) return err("Informe o horário de início e de fim.");
-    ev = {id: Date.now(), kind:"rec", title, freq: $("#fq").value, nth: $("#nth").value, days, start: $("#st").value, end: $("#en").value};
+    ev = {id, kind:"rec", title, freq: $("#fq").value, nth: $("#nth").value, days, start: $("#st").value, end: $("#en").value};
     document.querySelectorAll("#wk input").forEach(i => i.checked = false);
   }
-  err(""); events.push(ev); $("#ti").value = "";
+  err("");
+  if (editId) events = events.map(x => x.id === editId ? ev : x); else events.push(ev);
+  endEdit(); $("#ti").value = "";
   save(); all();
   $("#res").innerHTML = "<h2>Resultado</h2>"+evCard(ev);
   $("#res").scrollIntoView({block:"nearest"});
 };
+
+// ---------- ajustes ----------
+const cfgChanged = () => { rebuild(); save(); $("#res").innerHTML = ""; all(); };
+$("#prep").onchange = () => {
+  const v = Math.round(Number($("#prep").value));
+  cfg.prep = Number.isFinite(v) ? Math.min(300, Math.max(0, v)) : 45;
+  cfgChanged();
+};
+$("#letra").onchange = () => { cfg.letra = $("#letra").value; save(); all(); };
+$("#acy").onchange = () => { cfg.anchor.cycle = Number($("#acy").value); cfgChanged(); };
+$("#adt").onchange = () => { if ($("#adt").value) { cfg.anchor.date = $("#adt").value; cfgChanged(); } else renderCfg(); };
+$("#cyc").onchange = e => {
+  const t = e.target; if (t.dataset.cy === undefined) return;
+  const i = Number(t.dataset.cy), k = t.dataset.k, old = cfg.cycles[i][k];
+  cfg.cycles[i][k] = ci(t.value);
+  if (cyLen(cfg.cycles[i]) < 1) { cfg.cycles[i][k] = old; $("#cymsg").textContent = "Cada ciclo precisa ter pelo menos 1 dia."; renderCfg(); return; }
+  $("#cymsg").textContent = ""; cfgChanged();
+};
+$("#cyc").onclick = e => {
+  const b = e.target.closest("[data-rm]"); if (!b || cfg.cycles.length < 2) return;
+  const i = Number(b.dataset.rm);
+  cfg.cycles.splice(i, 1);
+  if (i < cfg.anchor.cycle-1) cfg.anchor.cycle--;
+  cfg.anchor.cycle = Math.min(cfg.cycles.length, Math.max(1, cfg.anchor.cycle));
+  $("#cymsg").textContent = ""; cfgChanged();
+};
+$("#addcy").onclick = () => { cfg.cycles.push({...cfg.cycles[cfg.cycles.length-1]}); $("#cymsg").textContent = ""; cfgChanged(); };
+$("#clrov").onclick = () => { ov = {}; save(); all(); };
+
 all();
+setInterval(renderHome, 60000);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
