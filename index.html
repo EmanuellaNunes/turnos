@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turnos</title>
+<meta name="theme-color" content="#14202b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Turnos">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eceff3;--fg:#14202b;--mut:#5d6b78;--card:#fff;--bd:#d5dbe2;--T:#d98b1f;--N:#4a58b8;--M:#1f8a70;--F:#9aa5b1;--bad:#c2372f;--ok:#1f8a4c;--acc:#1d4f91;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--fg:#e6ebf0;--mut:#93a1ae;--card:#18222c;--bd:#2b3846;--T:#f0a840;--N:#8c99f0;--M:#47c4a3;--F:#5f6c79;--bad:#f27a72;--ok:#4cc486;--acc:#7fb0f2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161d;--fg:#e6ebf0;--mut:#93a1ae;--card:#18222c;--bd:#2b3846;--T:#f0a840;--N:#8c99f0;--M:#47c4a3;--F:#5f6c79;--bad:#f27a72;--ok:#4cc486;--acc:#7fb0f2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 40px;display:grid;gap:14px}
+h1{font-size:22px;margin:4px 0 2px;font-weight:600}
+h2{font-size:16px;margin:0 0 10px;font-weight:600}
+.s{color:var(--mut);margin:0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav b{font-size:16px;text-transform:capitalize}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.ic{background:none;border:1px solid var(--bd);border-radius:8px;width:38px;height:34px;font-size:18px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd{font-size:12px;color:var(--mut);text-align:center;padding-bottom:2px}
+.d{position:relative;min-height:56px;border:1px solid var(--bd);border-radius:6px;background:var(--card);padding:4px 3px 3px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border-top:4px solid var(--F)}
+.d.T{border-top-color:var(--T)}.d.N{border-top-color:var(--N)}.d.M{border-top-color:var(--M)}
+.d.out{opacity:.4}.d.sel{outline:2px solid var(--acc)}.d.hoje .n{font-weight:700;color:var(--acc)}
+.n{font-size:13px}.t{font-size:10.5px;color:var(--mut);line-height:1.1}
+.dots{position:absolute;right:4px;top:6px;display:flex;gap:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}.dot.x{background:var(--bad)}
+.lg{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0;font-size:12.5px;color:var(--mut)}
+.lg i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+#det{margin-top:12px;border-top:1px solid var(--bd);padding-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--bd);background:none;border-radius:16px;padding:4px 11px;font-size:13px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=time],select{width:100%;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wk{display:flex;flex-wrap:wrap;gap:6px}
+.wk label{margin:0;display:flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:16px;padding:4px 10px;color:var(--fg);font-size:13px}
+.go{margin-top:14px;background:var(--acc);color:var(--card);border:0;border-radius:8px;padding:10px 16px;font-weight:600;width:100%}
+.ev{border-top:1px solid var(--bd);padding:10px 0}.ev:first-child{border-top:0}
+.ev header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ev b{font-weight:600}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.del{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px}
+details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-size:14px}
+ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Calendário de turnos</h1>
+<p class="s">A janela de trabalho vai de 1h15 antes do turno até 1h depois dele. Eventos que caem nela aparecem em vermelho.</p>
+</header>
+
+<section class="card">
+<div class="nav"><button class="ic" id="pv" aria-label="Mês anterior">‹</button><b id="mt"></b><button class="ic" id="nx" aria-label="Próximo mês">›</button></div>
+<div class="g" id="wd"></div>
+<div class="g" id="cal"></div>
+<div class="lg">
+<span><i style="background:var(--T)"></i>16h–00h</span><span><i style="background:var(--N)"></i>00h–08h</span><span><i style="background:var(--M)"></i>08h–16h</span><span><i style="background:var(--F)"></i>Folga</span>
+<span><span class="dot x" style="display:inline-block"></span> conflito</span><span><span class="dot" style="display:inline-block"></span> livre</span>
+</div>
+<div id="det"></div>
+</section>
+
+<section class="card">
+<h2>Novo evento recorrente</h2>
+<label for="ti">Nome do evento</label>
+<input type="text" id="ti" placeholder="Ex.: Academia, aula, consulta">
+<label for="fq">Repetição</label>
+<select id="fq"><option value="w">Toda semana</option><option value="m">Uma vez por mês</option></select>
+<div id="nthw" hidden><label for="nth">Qual semana do mês</label>
+<select id="nth"><option value="1">1ª</option><option value="2">2ª</option><option value="3">3ª</option><option value="4">4ª</option><option value="L">Última</option></select></div>
+<label>Dia da semana</label>
+<div class="wk" id="wk"></div>
+<div class="two">
+<div><label for="st">Início</label><input type="time" id="st" value="19:00"></div>
+<div><label for="en">Fim</label><input type="time" id="en" value="21:00"></div>
+</div>
+<button class="go" id="add">Adicionar evento</button>
+<p class="s" id="err" style="color:var(--bad);margin-top:8px"></p>
+</section>
+
+<section class="card">
+<h2>Meus eventos</h2>
+<div id="evs"></div>
+</section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
+const REF = new Date(2026, 11, 4);
+const CY = [{T:3,N:2,M:2,F:4},{T:2,N:3,M:2,F:4},{T:2,N:2,M:3,F:3}];
+const NAME = {T:"16h–00h",N:"00h–08h",M:"08h–16h",F:"Folga",V:"Folga (viradinha)"};
+const HRS = {T:[960,1440],N:[0,480],M:[480,960]};
+const PRE = 75, POS = 60, HORIZON = 190;
+const pad = n => String(n).padStart(2,"0");
+const key = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const addD = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const fmt = m => { m = ((m%1440)+1440)%1440; return pad(Math.floor(m/60))+":"+pad(m%60); };
+const mins = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dshort = d => WD[d.getDay()]+" "+pad(d.getDate())+"/"+pad(d.getMonth()+1);
+
+// escala automática: T, viradinha, N, M, folga; ciclos 1-2-3 se repetem
+const base = {};
+(function(){
+  let d = REF, i = 0; const end = addD(REF, 900);
+  while (d < end) {
+    const c = CY[i % 3];
+    for (const [k,n] of [["T",c.T],["V",1],["N",c.N],["M",c.M],["F",c.F]])
+      for (let j=0;j<n;j++){ base[key(d)] = k; d = addD(d,1); }
+    i++;
+  }
+})();
+
+let ov = {}, events = [], sel = key(new Date()), cur = new Date(); cur = new Date(cur.getFullYear(), cur.getMonth(), 1);
+try { ov = JSON.parse(localStorage.getItem("turnos_ov")||"{}"); events = JSON.parse(localStorage.getItem("turnos_ev")||"[]"); } catch(e) {}
+const save = () => { try { localStorage.setItem("turnos_ov", JSON.stringify(ov)); localStorage.setItem("turnos_ev", JSON.stringify(events)); } catch(e) {} };
+const shiftOf = k => ov[k] || base[k] || null;
+
+function conflict(d, es, ee) {
+  for (const off of [-1,0,1]) {
+    const c = shiftOf(key(addD(d,off)));
+    if (!HRS[c]) continue;
+    const ws = off*1440 + HRS[c][0] - PRE, we = off*1440 + HRS[c][1] + POS;
+    if (es < we && ee > ws) return {c, ws, we};
+  }
+  return null;
+}
+function occurs(ev, d) {
+  if (!ev.days.includes(d.getDay())) return false;
+  if (ev.freq === "w") return true;
+  const dm = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  return ev.nth === "L" ? d.getDate()+7 > dm : Math.ceil(d.getDate()/7) === Number(ev.nth);
+}
+const span = ev => { const es = mins(ev.start); let ee = mins(ev.end); if (ee <= es) ee += 1440; return [es,ee]; };
+
+function renderCal() {
+  $("#mt").textContent = cur.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  const first = cur.getDay(), todayK = key(new Date());
+  let h = "";
+  for (let i=0;i<42;i++) {
+    const d = addD(cur, i-first), k = key(d), c = shiftOf(k);
+    const out = d.getMonth() !== cur.getMonth();
+    let dots = "";
+    for (const ev of events) if (occurs(ev,d)) { const [a,b]=span(ev); dots += '<span class="dot'+(conflict(d,a,b)?' x':'')+'"></span>'; }
+    h += '<button class="d '+(c==="V"?"F":(c||""))+(out?" out":"")+(k===sel?" sel":"")+(k===todayK?" hoje":"")+'" data-k="'+k+'"><span class="n">'+d.getDate()+'</span><span class="t">'+(c?(HRS[c]?NAME[c]:"folga"):"")+'</span><span class="dots">'+dots+'</span></button>';
+  }
+  $("#cal").innerHTML = h;
+}
+function renderDet() {
+  const [y,m,dd] = sel.split("-").map(Number), d = new Date(y,m-1,dd), c = shiftOf(sel);
+  let h = "<b>"+dshort(d)+"</b> · "+(c?NAME[c]:"sem escala (antes de 04/12/2026)");
+  if (HRS[c]) h += '<br><span class="s">Ocupado das '+fmt(HRS[c][0]-PRE)+(HRS[c][0]-PRE<0?" (dia anterior)":"")+" às "+fmt(HRS[c][1]+POS)+(HRS[c][1]+POS>=1440?" (dia seguinte)":"")+"</span>";
+  const list = events.filter(ev => occurs(ev,d));
+  if (list.length) h += "<ul>"+list.map(ev => { const [a,b]=span(ev), x=conflict(d,a,b); return "<li>"+esc(ev.title)+" "+ev.start+"–"+ev.end+" — "+(x?'<span class="bad">conflita com o turno '+NAME[x.c]+"</span>":'<span class="ok">livre</span>')+"</li>"; }).join("")+"</ul>";
+  h += '<div class="row">'+["","T","N","M","F"].map(o => '<button class="chip'+((ov[sel]||"")===o?" on":"")+'" data-o="'+o+'">'+(o?NAME[o]:"Automático")+"</button>").join("")+"</div>";
+  h += '<p class="s" style="margin-top:6px">Se a escala mudar num dia, ajuste acima. O restante continua automático.</p>';
+  $("#det").innerHTML = h;
+}
+function renderEvs() {
+  if (!events.length) { $("#evs").innerHTML = '<p class="s">Nenhum evento ainda. Adicione um acima para ver em quais dias você não consegue ir.</p>'; return; }
+  const from = new Date() > REF ? new Date() : REF, f0 = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  $("#evs").innerHTML = events.map(ev => {
+    const [a,b] = span(ev), bad = [], ok = [];
+    for (let i=0;i<HORIZON;i++) { const d = addD(f0,i); if (!occurs(ev,d)) continue; const x = conflict(d,a,b); x ? bad.push([d,x]) : ok.push(d); }
+    const rule = (ev.freq==="w" ? "Toda " : (ev.nth==="L"?"Última ":ev.nth+"ª ")) + ev.days.map(i=>WD[i]).join(", ") + (ev.freq==="m"?" do mês":"") + " · " + ev.start + "–" + ev.end;
+    return '<div class="ev"><header><div><b>'+esc(ev.title)+'</b><br><span class="s">'+rule+'</span></div><button class="del" data-del="'+ev.id+'">Excluir</button></header>'
+      + '<div style="margin-top:4px"><span class="bad">'+bad.length+' conflitos</span> · <span class="ok">'+ok.length+' livres</span> <span class="s">nos próximos 6 meses</span></div>'
+      + (bad.length ? '<details><summary>Dias em que não vai poder ir</summary><ul>'+bad.map(([d,x])=>'<li>'+dshort(d)+" — turno "+NAME[x.c]+" (ocupado "+fmt(x.ws)+"–"+fmt(x.we)+")</li>").join("")+'</ul></details>' : "")
+      + '</div>';
+  }).join("");
+}
+const all = () => { renderCal(); renderDet(); renderEvs(); };
+
+$("#wd").innerHTML = WD.map(w => '<div class="wd">'+w+"</div>").join("");
+$("#wk").innerHTML = WD.map((w,i) => '<label><input type="checkbox" value="'+i+'">'+w+"</label>").join("");
+$("#pv").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()-1, 1); renderCal(); };
+$("#nx").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1); renderCal(); };
+$("#cal").onclick = e => { const b = e.target.closest(".d"); if (!b) return; sel = b.dataset.k; renderCal(); renderDet(); };
+$("#det").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; if (b.dataset.o) ov[sel] = b.dataset.o; else delete ov[sel]; save(); all(); };
+$("#fq").onchange = () => { $("#nthw").hidden = $("#fq").value !== "m"; };
+$("#evs").onclick = e => { const b = e.target.closest("[data-del]"); if (!b) return; events = events.filter(x => String(x.id) !== b.dataset.del); save(); all(); };
+$("#add").onclick = () => {
+  const days = [...document.querySelectorAll("#wk input:checked")].map(i => Number(i.value));
+  const title = $("#ti").value.trim();
+  if (!title) { $("#err").textContent = "Dê um nome ao evento."; return; }
+  if (!days.length) { $("#err").textContent = "Escolha pelo menos um dia da semana."; return; }
+  if (!$("#st").value || !$("#en").value) { $("#err").textContent = "Informe o horário de início e de fim."; return; }
+  $("#err").textContent = "";
+  events.push({id: Date.now(), title, freq: $("#fq").value, nth: $("#nth").value, days, start: $("#st").value, end: $("#en").value});
+  $("#ti").value = ""; document.querySelectorAll("#wk input").forEach(i => i.checked = false);
+  save(); all();
+};
+all();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
