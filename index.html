@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Turnos</title>
-<meta name="theme-color" content="#14202b">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Turnos">
@@ -12,157 +14,262 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#eceff3;--fg:#14202b;--mut:#5d6b78;--card:#fff;--bd:#d5dbe2;--T:#d98b1f;--N:#4a58b8;--M:#1f8a70;--F:#9aa5b1;--bad:#c2372f;--ok:#1f8a4c;--par:#a86a00;--acc:#1d4f91;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--fg:#e6ebf0;--mut:#93a1ae;--card:#18222c;--bd:#2b3846;--T:#f0a840;--N:#8c99f0;--M:#47c4a3;--F:#5f6c79;--bad:#f27a72;--ok:#4cc486;--par:#f0b84a;--acc:#7fb0f2;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f161d;--fg:#e6ebf0;--mut:#93a1ae;--card:#18222c;--bd:#2b3846;--T:#f0a840;--N:#8c99f0;--M:#47c4a3;--F:#5f6c79;--bad:#f27a72;--ok:#4cc486;--par:#f0b84a;--acc:#7fb0f2;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:16px 14px 40px;display:grid;gap:14px}
-h1{font-size:22px;margin:4px 0 2px;font-weight:600}
-h2{font-size:16px;margin:0 0 10px;font-weight:600}
-h3{font-size:13px;margin:14px 0 0;font-weight:600;color:var(--mut)}
-.s{color:var(--mut);margin:0;font-size:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
-.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.nav b{font-size:16px}.nav b::first-letter{text-transform:uppercase}
+:root{
+  color-scheme:light dark;
+  --bg:#f2f2f7;--bg2:#fff;--lab:#000;--lab2:rgba(60,60,67,.62);--sep:rgba(60,60,67,.2);--fill:rgba(120,120,128,.12);--segon:#fff;--bar:rgba(249,249,249,.88);
+  --blue:#007aff;--red:#ff3b30;
+  --T:#ff9500;--N:#5856d6;--M:#34c759;--F:#8e8e93;
+  --onT:#000;--onN:#fff;--onM:#000;
+  --ok:#34c759;--par:#ff9500;--bad:#ff3b30;
+  --okt:#1c7c35;--part:#a65a00;--badt:#c4271d;
+  --okbg:rgba(52,199,89,.2);--parbg:rgba(255,149,0,.22);--badbg:rgba(255,59,48,.18);
+  --tT:#e26d00;--tN:#5856d6;--tM:#1f9d43;--tF:#636366;--tB:#007aff;--tP:#af52de;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000;--bg2:#1c1c1e;--lab:#fff;--lab2:rgba(235,235,245,.62);--sep:rgba(84,84,88,.65);--fill:rgba(120,120,128,.28);--segon:#636366;--bar:rgba(28,28,30,.88);
+  --blue:#0a84ff;--red:#ff453a;
+  --T:#ff9f0a;--N:#6e6cf0;--M:#30d158;--F:#98989d;
+  --ok:#30d158;--par:#ff9f0a;--bad:#ff453a;
+  --okt:#4be07a;--part:#ffb340;--badt:#ff6a60;
+  --okbg:rgba(48,209,88,.24);--parbg:rgba(255,159,10,.26);--badbg:rgba(255,69,58,.26);
+  --tB:#0a84ff;--tP:#bf5af2;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--lab);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+main{max-width:680px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(92px + env(safe-area-inset-bottom,0px))}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
-.ic{background:none;border:1px solid var(--bd);border-radius:8px;width:38px;height:34px;font-size:18px}
-.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.wd{font-size:12px;color:var(--mut);text-align:center;padding-bottom:2px}
-.d{position:relative;min-height:56px;border:1px solid var(--bd);border-radius:6px;background:var(--card);padding:4px 3px 3px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border-top:4px solid var(--F)}
-.d.T{border-top-color:var(--T)}.d.N{border-top-color:var(--N)}.d.M{border-top-color:var(--M)}
-.d.out{opacity:.4}.d.dim{opacity:.2}.d.sel{outline:2px solid var(--acc)}.d.hoje .n{font-weight:700;color:var(--acc)}
-.n{font-size:13px}.t{font-size:10.5px;color:var(--mut);line-height:1.1}
-.dots{position:absolute;right:4px;top:6px;display:flex;gap:2px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}.dot.x{background:var(--bad)}.dot.p{background:var(--par)}
-.lg{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0;font-size:12.5px;color:var(--mut)}
-.lg i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
-#det{margin-top:12px;border-top:1px solid var(--bd);padding-top:10px}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{border:1px solid var(--bd);background:none;border-radius:16px;padding:4px 11px;font-size:13px}
-.chip.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input[type=text],input[type=time],input[type=date],input[type=number],select{width:100%;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--bg);min-height:38px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dt{display:grid;grid-template-columns:3fr 2fr;gap:10px}
-.dt2{display:grid;grid-template-columns:2fr 3fr;gap:10px}
-.wk{display:flex;flex-wrap:wrap;gap:6px}
-.wk label{margin:0;display:flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:16px;padding:4px 10px;color:var(--fg);font-size:13px}
-.go{margin-top:14px;background:var(--acc);color:var(--card);border:0;border-radius:8px;padding:10px 16px;font-weight:600;width:100%}
-.ev{border-top:1px solid var(--bd);padding:10px 0}.ev:first-child{border-top:0}
-.ev header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.acts{display:flex;gap:12px;white-space:nowrap}
-.ev b{font-weight:600}.bad{color:var(--bad)}.ok{color:var(--ok)}.par{color:var(--par)}
+.tab{display:none}.tab.on{display:block}
+h1{font-size:32px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em}
+h1::first-letter{text-transform:uppercase}
+.yr{font-weight:400;color:var(--lab2)}
+h2{font-size:20px;margin:22px 0 8px;font-weight:700;letter-spacing:-.01em}
+.dh{font-size:18px;margin:0 0 4px}
+.dh::first-letter{text-transform:uppercase}
+.sub{margin:4px 0 0;color:var(--lab2);font-size:15px}
+.sub::first-letter{text-transform:uppercase}
+.mut,.s{color:var(--lab2);font-size:14px}
+.top{margin-bottom:10px}
+.row1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nv{display:flex;gap:8px}
+.ib{width:38px;height:38px;border-radius:50%;border:0;background:var(--fill);color:var(--blue);font-size:24px;line-height:1;padding:0 0 3px}
+.tb{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pill{border:0;background:var(--fill);color:var(--blue);border-radius:999px;padding:8px 15px;font-weight:600;font-size:15px}
+.pill.solid,.pill.act{background:var(--blue);color:#fff}
+.note{margin:8px 2px 0;color:var(--lab2);font-size:14px}
+.note:empty{display:none}
+
+/* calendário */
+.wdr{display:grid;grid-template-columns:repeat(7,1fr);margin-top:12px;padding-bottom:4px}
+.wdr div{text-align:center;font-size:12px;font-weight:600;color:var(--lab2)}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:clamp(104px,calc((100dvh - 300px)/6),132px);touch-action:pan-y}
+.cell{position:relative;display:flex;flex-direction:column;gap:2px;align-items:stretch;padding:3px 1px 2px;min-width:0;overflow:hidden;border:0;border-top:.5px solid var(--sep);background:none;text-align:left;color:inherit}
+.cell.out{opacity:.38}.cell.dim{opacity:.2}
+.cell.sel{background:var(--fill);border-radius:8px}
+.num{align-self:center;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;font-size:15px;font-weight:500}
+.cell.sel .num{background:var(--lab);color:var(--bg)}
+.cell.hoje .num{background:var(--red);color:#fff;font-weight:700}
+.sp{display:block;text-align:center;font-size:9.5px;font-weight:700;line-height:1.35;border-radius:4px;padding:0 1px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.sp.T{background:var(--T);color:var(--onT)}.sp.N{background:var(--N);color:var(--onN)}.sp.M{background:var(--M);color:var(--onM)}
+.sp.F,.sp.V{background:var(--fill);color:var(--lab2)}
+.rw .sp{display:inline-block;padding:1px 7px;font-size:12px}
+.ec{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:break-word;word-break:normal;font-size:9px;font-weight:600;letter-spacing:-.01em;line-height:1.25;padding:1px 2px;border-radius:3px}
+.ec.ok{background:var(--okbg);color:var(--okt)}.ec.par{background:var(--parbg);color:var(--part)}.ec.bad{background:var(--badbg);color:var(--badt)}
+.mr{font-size:9px;text-align:center;color:var(--lab2)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 2px 0;font-size:12.5px;color:var(--lab2)}
+.lg span{display:inline-flex;align-items:center;gap:5px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.cd{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.cd.ok{background:var(--ok)}.cd.par{background:var(--par)}.cd.bad{background:var(--bad)}
+
+/* cartões e linhas */
+.card,.grp{background:var(--bg2);border-radius:12px;padding:4px 14px;margin-top:12px}
+.card{padding:12px 14px}
+.grp.pad{padding:12px 14px}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:7px 0;border-top:.5px solid var(--sep)}
+.rw:first-child{border-top:0}
+.rw.col{flex-direction:column;align-items:stretch;gap:4px;justify-content:center}
+.rl{font-size:16px}
+.rv{display:flex;align-items:center;gap:8px;min-width:0}
+.rv .in[type=date],.rv .in[type=time]{min-width:0;flex:1 1 0;padding:8px;font-size:15px}
+.rl.w{width:46px;flex:none}
+.rw:has(.rl.w) .rv{flex:1}
+.ln b{font-size:15px}
+.dh+.rw{border-top:0}
+.grow{flex:1}
+.foot{margin:6px 14px 0;color:var(--lab2);font-size:13px}
+.foot:empty{display:none}.foot.err{color:var(--badt)}
+.ln{margin-top:4px;font-size:15px}
+.ok{color:var(--okt)}.par{color:var(--part)}.bad{color:var(--badt)}
 .st{font-weight:600}
-.ln{margin-top:4px;font-size:14px}
-.hr{margin-top:8px;font-size:14px}
-.del{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;padding:2px 0}
-details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 ul{margin:4px 0 0;padding-left:18px;font-size:14px}
-#res{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}
-#res:empty{display:none}
-.cy{border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-top:8px}
+details{margin-top:6px}summary{cursor:pointer;color:var(--blue);font-size:15px}
+.tx{background:none;border:0;color:var(--blue);font-size:16px;padding:4px 0}
+.tx.bold{font-weight:600}.tx.red{color:var(--red)}
+.btn{width:100%;text-align:left;background:none;border:0;color:var(--blue);font-size:16px}
+.btn.red{color:var(--red)}
+.in{background:var(--fill);border:0;border-radius:9px;padding:8px 10px;min-height:38px;font-size:16px;color:var(--lab);max-width:100%}
+.in.wide{width:100%}
+textarea.in{resize:none;line-height:1.35;font-family:inherit}
+.dsc{white-space:pre-wrap;overflow-wrap:anywhere}
+select.in{padding-right:6px}
+input.num{width:84px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{border:0;background:var(--fill);color:var(--lab);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:500}
+.chip.on{background:var(--blue);color:#fff}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;margin-top:12px}
+.seg button{flex:1;border:0;background:none;border-radius:7px;padding:7px 8px;font-size:14px;font-weight:600;color:var(--lab)}
+.seg button.on{background:var(--segon);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.wk{display:flex;flex-wrap:wrap;gap:6px}
+.wk label{display:flex;align-items:center;gap:5px;background:var(--fill);border-radius:999px;padding:6px 12px;font-size:14px}
+.err{color:var(--badt);margin:0 2px 6px;font-size:14px}.err:empty{display:none}
+
+/* hoje */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.tile{border:0;border-radius:14px;padding:12px 14px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:#fff}
+.tile .lb{font-size:15px;font-weight:600}
+.tile .big{display:block;font-size:27px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.tile .ts{display:block;font-size:13px;font-weight:500;margin-top:2px}
+.tT{background:var(--tT)}.tN{background:var(--tN)}.tM{background:var(--tM)}.tF,.tV{background:var(--tF)}.tB{background:var(--tB)}.tP{background:var(--tP)}
+.tm{font-variant-numeric:tabular-nums}
+
+/* eventos */
+.ec2{display:flex;gap:12px;padding:12px 0;border-top:.5px solid var(--sep)}
+.ec2:first-child{border-top:0}
+.ec2 .cd{margin-top:5px}
+.eb{flex:1;min-width:0}
+.eb b{font-weight:600;font-size:17px}
+.acts{display:flex;justify-content:flex-end;gap:18px;margin-top:6px}
+.empty{padding:22px 4px;text-align:center;color:var(--lab2)}
+
+/* ajustes */
+.cy{background:var(--bg2);border-radius:12px;padding:10px 14px;margin-top:10px}
 .cyh{display:flex;justify-content:space-between;align-items:center}
-.cyg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.cyg label{margin:6px 0 3px;font-size:12px}
-.cyg input{padding:8px 6px;text-align:center}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cyg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.cyg label{display:block;font-size:12px;color:var(--lab2);margin-bottom:3px}
+.cyg input{width:100%;text-align:center;padding:8px 4px}
+
+/* barra de abas */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar div{max-width:680px;margin:0 auto;display:flex}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--lab2);font-size:10.5px;font-weight:600;padding:2px 0}
+.tabbar button[aria-current="page"]{color:var(--blue)}
+.tabbar svg{display:block}
+
+/* folhas (sheets) */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:600px;margin:0 auto;max-height:92dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:16px 16px 0 0;z-index:40;transform:translateY(105%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+.sheet.open{transform:none;visibility:visible;transition:transform .3s ease}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:.5px solid var(--sep)}
+.sh b{font-size:17px}
+.sb{overflow:auto;padding:4px 14px calc(22px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header>
-<h1>Calendário de turnos</h1>
-<p class="s" id="intro"></p>
+
+<section class="tab on" id="tab-cal" aria-label="Calendário">
+<header class="top">
+<div class="row1"><h1 id="mt"></h1><div class="nv"><button class="ib" id="pv" aria-label="Mês anterior" type="button">‹</button><button class="ib" id="nx" aria-label="Próximo mês" type="button">›</button></div></div>
+<div class="tb"><button class="pill" id="todayb" type="button">Hoje</button><button class="pill" id="flb" type="button">Filtros</button><button class="pill solid" id="newb" type="button">+ Novo evento</button></div>
 </header>
-
-<section class="card" id="home" aria-live="polite"></section>
-
-<section class="card">
-<div class="nav"><button class="ic" id="pv" aria-label="Mês anterior">‹</button><b id="mt"></b><button class="ic" id="nx" aria-label="Próximo mês">›</button></div>
-<div id="fbar"></div>
-<p class="s" id="fcnt" style="margin:8px 0 0"></p>
-<div id="lst" style="margin-top:6px"></div>
-<div class="g" id="wd" style="margin-top:10px"></div>
-<div class="g" id="cal"></div>
+<p class="note" id="fcnt"></p>
+<div class="wdr" id="wd"></div>
+<div class="mg" id="cal"></div>
 <div class="lg">
-<span><i style="background:var(--T)"></i>16h–00h</span><span><i style="background:var(--N)"></i>00h–08h</span><span><i style="background:var(--M)"></i>08h–16h</span><span><i style="background:var(--F)"></i>Folga</span>
-<span><span class="dot"></span> consegue ir</span><span><span class="dot p"></span> parcial</span><span><span class="dot x"></span> não consegue</span>
+<span><i style="background:var(--T)"></i>16h–00h</span><span><i style="background:var(--N)"></i>00h–08h</span><span><i style="background:var(--M)"></i>08h–16h</span><span><i style="background:var(--fill);border:.5px solid var(--sep)"></i>Folga</span>
+<span><i style="background:var(--ok)"></i>consegue ir</span><span><i style="background:var(--par)"></i>parcial</span><span><i style="background:var(--bad)"></i>não consegue</span>
 </div>
-<div id="det"></div>
 </section>
 
-<section class="card">
-<h2 id="fh">Novo evento</h2>
-<div class="row" style="margin-top:0">
-<button class="chip on" id="m-once" type="button">Data específica ou viagem</button>
-<button class="chip" id="m-rec" type="button">Recorrente</button>
-</div>
-<label for="ti">Nome do evento</label>
-<input type="text" id="ti" placeholder="Ex.: Casamento, viagem, academia">
-
-<div id="f-once">
-<label>Início</label>
-<div class="dt"><input type="date" id="sd" aria-label="Data de início"><input type="time" id="st1" value="19:00" aria-label="Hora de início"></div>
-<label>Fim</label>
-<div class="dt"><input type="date" id="ed" aria-label="Data de fim"><input type="time" id="et1" value="21:00" aria-label="Hora de fim"></div>
-</div>
-
-<div id="f-rec" hidden>
-<label for="fq">Repetição</label>
-<select id="fq"><option value="w">Toda semana</option><option value="m">Uma vez por mês</option></select>
-<div id="nthw" hidden><label for="nth">Qual semana do mês</label>
-<select id="nth"><option value="1">1ª</option><option value="2">2ª</option><option value="3">3ª</option><option value="4">4ª</option><option value="L">Última</option></select></div>
-<label>Dia da semana</label>
-<div class="wk" id="wk"></div>
-<div class="two">
-<div><label for="st">Início</label><input type="time" id="st" value="19:00"></div>
-<div><label for="en">Fim</label><input type="time" id="en" value="21:00"></div>
-</div>
-</div>
-
-<button class="go" id="add" type="button">Adicionar e ver resultado</button>
-<div style="text-align:center;margin-top:6px"><button class="del" id="cancel" type="button" hidden>Cancelar edição</button></div>
-<p class="s" id="err" style="color:var(--bad);margin-top:8px"></p>
-<div id="res" aria-live="polite"></div>
+<section class="tab" id="tab-hoje" aria-label="Hoje">
+<header class="top"><h1>Hoje</h1><p class="sub" id="hsub"></p></header>
+<div id="home" aria-live="polite"></div>
 </section>
 
-<section class="card">
-<h2>Meus eventos</h2>
+<section class="tab" id="tab-ev" aria-label="Eventos">
+<header class="top"><div class="row1"><h1>Eventos</h1><button class="pill solid" id="newb2" type="button">+ Novo</button></div></header>
 <div id="evs"></div>
 </section>
 
-<section class="card">
-<h2>Ajustes</h2>
-<label for="prep">Tempo para se arrumar antes de pegar o ônibus (minutos)</label>
-<input type="number" id="prep" min="0" max="300" step="5" inputmode="numeric">
-<p class="s" style="margin-top:6px">Esse tempo conta só antes do turno. Depois do turno contam 1h até chegar em casa.</p>
+<section class="tab" id="tab-cfg" aria-label="Ajustes">
+<header class="top"><h1>Ajustes</h1></header>
+<div class="grp"><div class="rw"><label class="rl" for="prep">Tempo para se arrumar</label><span class="rv"><input class="in num" type="number" id="prep" min="0" max="300" step="5" inputmode="numeric"><span class="mut">min</span></span></div></div>
+<p class="foot" id="intro"></p>
 
-<h3>Minha escala</h3>
-<div class="two"><div><label for="letra">Minha letra</label>
-<select id="letra"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div><div></div></div>
-<label for="acy">Início da escala: este ciclo começa nesta data</label>
-<div class="dt2"><select id="acy" aria-label="Ciclo"></select><input type="date" id="adt" aria-label="Data em que o ciclo começa"></div>
-<p class="s" style="margin-top:6px">A sequência de ciclos se repete para a frente e para trás a partir dessa data. Se a escala mudar, ajuste aqui.</p>
+<h2>Minha escala</h2>
+<div class="grp">
+<div class="rw"><label class="rl" for="letra">Minha letra</label><select class="in" id="letra"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+<div class="rw"><label class="rl" for="acy">Este ciclo começa em</label><select class="in" id="acy"></select></div>
+<div class="rw"><label class="rl" for="adt">Data</label><input class="in" type="date" id="adt"></div>
+</div>
+<p class="foot">A sequência de ciclos se repete para a frente e para trás a partir dessa data. Se a escala mudar, ajuste aqui.</p>
 
-<h3>Ciclos</h3>
-<p class="s">Quantos dias de cada turno em cada ciclo. A viradinha (1 dia sem turno entre o 16h–00h e o 00h–08h) entra sozinha.</p>
+<h2>Ciclos</h2>
+<p class="foot" style="margin-top:0">Quantos dias de cada turno em cada ciclo. A viradinha (1 dia sem turno entre o 16h–00h e o 00h–08h) entra sozinha.</p>
 <div id="cyc"></div>
-<div class="row"><button class="chip" id="addcy" type="button">Adicionar ciclo</button><button class="chip" id="clrov" type="button" hidden>Limpar ajustes manuais de dias</button></div>
-<p class="s" id="cysum" style="margin-top:8px"></p>
-<p class="s" id="cymsg" style="color:var(--bad)"></p>
+<div class="grp"><button class="rw btn" id="addcy" type="button">Adicionar ciclo</button><button class="rw btn red" id="clrov" type="button" hidden></button></div>
+<p class="foot" id="cysum"></p>
+<p class="foot err" id="cymsg"></p>
 </section>
+
 </main>
+
+<nav class="tabbar" aria-label="Seções"><div id="tabbar">
+<button type="button" data-t="cal" aria-current="page"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendário</button>
+<button type="button" data-t="hoje"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Hoje</button>
+<button type="button" data-t="ev"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 7h10.5M9.5 12h10.5M9.5 17h10.5"/><circle cx="4.8" cy="7" r=".9"/><circle cx="4.8" cy="12" r=".9"/><circle cx="4.8" cy="17" r=".9"/></svg>Eventos</button>
+<button type="button" data-t="cfg"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></svg>Ajustes</button>
+</div></nav>
+
+<div class="ov" id="ov"></div>
+
+<div class="sheet" id="sheet-ev" role="dialog" aria-modal="true" aria-labelledby="fh">
+<div class="sh"><button class="tx" id="sc" type="button">Cancelar</button><b id="fh">Novo evento</b><button class="tx bold" id="sa" type="button">Adicionar</button></div>
+<div class="sb">
+<div id="sf">
+<p class="err" id="err" role="alert"></p>
+<div class="grp"><div class="rw"><input class="in wide" id="ti" type="text" placeholder="Nome do evento" aria-label="Nome do evento" autocomplete="off"></div>
+<div class="rw"><textarea class="in wide" id="de" rows="2" placeholder="Descrição (opcional)" aria-label="Descrição do evento"></textarea></div></div>
+<div class="seg"><button id="m-once" class="on" type="button">Data ou viagem</button><button id="m-rec" type="button">Recorrente</button></div>
+<div id="f-once" class="grp">
+<div class="rw"><span class="rl w">Início</span><span class="rv"><input class="in" type="date" id="sd" aria-label="Data de início"><input class="in" type="time" id="st1" value="19:00" aria-label="Hora de início"></span></div>
+<div class="rw"><span class="rl w">Fim</span><span class="rv"><input class="in" type="date" id="ed" aria-label="Data de fim"><input class="in" type="time" id="et1" value="21:00" aria-label="Hora de fim"></span></div>
+</div>
+<div id="f-rec" class="grp" hidden>
+<div class="rw"><label class="rl" for="fq">Repetição</label><select class="in" id="fq"><option value="w">Toda semana</option><option value="m">Uma vez por mês</option></select></div>
+<div class="rw" id="nthw" hidden><label class="rl" for="nth">Semana do mês</label><select class="in" id="nth"><option value="1">1ª</option><option value="2">2ª</option><option value="3">3ª</option><option value="4">4ª</option><option value="L">Última</option></select></div>
+<div class="rw col"><span class="rl">Dias da semana</span><div class="wk" id="wk"></div></div>
+<div class="rw"><label class="rl" for="st">Início</label><input class="in" type="time" id="st" value="19:00"></div>
+<div class="rw"><label class="rl" for="en">Fim</label><input class="in" type="time" id="en" value="21:00"></div>
+</div>
+</div>
+<div id="sres" hidden></div>
+</div>
+</div>
+
+<div class="sheet" id="sheet-day" role="dialog" aria-modal="true" aria-labelledby="dayh">
+<div class="sh"><button class="tx" id="dayn" type="button">+ Evento</button><b id="dayh"></b><button class="tx bold" id="dayd" type="button">Concluir</button></div>
+<div class="sb" id="daybody"></div>
+</div>
+
+<div class="sheet" id="sheet-fl" role="dialog" aria-modal="true" aria-labelledby="flh">
+<div class="sh"><button class="tx" id="flc" type="button">Limpar</button><b id="flh">Filtros</b><button class="tx bold" id="fld" type="button">Concluir</button></div>
+<div class="sb" id="flbody"></div>
+</div>
 
 <script>
 const $ = s => document.querySelector(s);
 const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
 const NAME = {T:"16h–00h",N:"00h–08h",M:"08h–16h",F:"Folga",V:"Folga (viradinha)"};
+const PILL = {T:"16–00",N:"00–08",M:"08–16",F:"Folga",V:"Virada"};
 const HRS = {T:[960,1440],N:[0,480],M:[480,960]};
 const BUS = 75, POS = 60, HORIZON = 190, DAY = 86400000;
 const ci = v => Math.min(30, Math.max(0, Math.round(Number(v)) || 0));
@@ -177,14 +284,14 @@ const mins = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dur = m => { const h = Math.floor(m/60), r = m%60; return h ? (r ? h+"h"+pad(r) : h+"h") : r+" min"; };
 const mod = (a,n) => ((a%n)+n)%n;
-// índice de dia (dias desde 1970) para fazer contas em minutos absolutos
 const idxOf = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/DAY);
 const idxOfIso = s => { const [y,m,d] = s.split("-").map(Number); return Math.floor(Date.UTC(y,m-1,d)/DAY); };
 const isoOf = i => new Date(i*DAY).toISOString().slice(0,10);
 const dateOf = i => { const u = new Date(i*DAY); return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate()); };
 const dshortI = i => { const d = dateOf(i); return WD[d.getDay()]+" "+pad(d.getDate())+"/"+pad(d.getMonth()+1); };
+const longI = i => dateOf(i).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
 
-let ov = {}, events = [], mode = "once", editId = null;
+let ov = {}, events = [], mode = "once", editId = null, sheetMode = "form", tab = "cal";
 let fset = new Set(), evf = "all", listOn = false;
 let sel = key(new Date()), cur = new Date(); cur = new Date(cur.getFullYear(), cur.getMonth(), 1);
 try {
@@ -192,7 +299,7 @@ try {
   events = JSON.parse(localStorage.getItem("turnos_ev")||"[]");
   const c = JSON.parse(localStorage.getItem("turnos_cfg")||"{}");
   if (typeof c.prep === "number") cfg.prep = Math.min(300, Math.max(0, c.prep));
-  if (typeof c.letra === "string" && "ABCDE".includes(c.letra) && c.letra.length === 1) cfg.letra = c.letra;
+  if (typeof c.letra === "string" && c.letra.length === 1 && "ABCDE".includes(c.letra)) cfg.letra = c.letra;
   if (Array.isArray(c.cycles) && c.cycles.length) {
     const cl = c.cycles.map(x => ({T:ci(x.T), N:ci(x.N), M:ci(x.M), F:ci(x.F)}));
     if (cl.every(x => cyLen(x) > 0)) cfg.cycles = cl;
@@ -275,6 +382,7 @@ const shNames = r => r.shifts.map(c => NAME[c]).join(" e ");
 function inlineRes(r) {
   if (r.status === "ok") return '<span class="ok st">consegue ir</span>';
   if (r.status === "bad") return '<span class="bad st">não consegue ir</span> (turno '+shNames(r)+")";
+  if (r.wd && r.free.length + r.blocked.length > 3) return '<span class="par st">parcial</span> — o turno ocupa '+r.blocked.length+" trechos (veja a aba Eventos)";
   return '<span class="par st">parcial</span> — consegue ir '+segs(r.free, r.wd)+"; não consegue "+segs(r.blocked, r.wd);
 }
 // resultado completo (evento de data específica / viagem)
@@ -286,7 +394,7 @@ function fullRes(r) {
   if (r.status === "ok") h = '<div class="ln"><span class="ok st">Consegue ir.</span> Nenhum horário cai na sua janela de trabalho.</div>';
   else if (r.status === "bad") h = '<div class="ln"><span class="bad st">Não consegue ir.</span> Turno '+shNames(r)+" ocupa o evento inteiro.</div>"+rows("Ocupado:", r.blocked);
   else h = '<div class="ln"><span class="par st">Parcial.</span></div>'+rows("Consegue ir:", r.free)+rows("Não consegue:", r.blocked);
-  if (r.noSched) h += '<div class="ln s">Há dias neste período sem escala.</div>';
+  if (r.noSched) h += '<div class="ln mut">Há dias neste período sem escala.</div>';
   return h;
 }
 
@@ -312,11 +420,11 @@ function dayItems(i) {
   }
   return out;
 }
-function evCard(ev) {
-  const acts = '<span class="acts"><button class="del" data-edit="'+ev.id+'">Editar</button><button class="del" data-del="'+ev.id+'">Excluir</button></span>';
+function evCard(ev, noActs) {
+  const acts = noActs ? "" : '<div class="acts"><button class="tx" data-edit="'+ev.id+'" type="button">Editar</button><button class="tx red" data-del="'+ev.id+'" type="button">Excluir</button></div>';
   if (ev.kind === "once") {
     const [s,e] = onceSpan(ev), r = evalI(s,e);
-    return '<div class="ev"><header><div><b>'+esc(ev.title)+'</b><br><span class="s">'+fmtSeg(s,e,true)+"</span></div>"+acts+"</header>"+fullRes(r)+"</div>";
+    return '<div class="ec2"><span class="cd '+r.status+'"></span><div class="eb"><b>'+esc(ev.title)+'</b><div class="mut">'+fmtSeg(s,e,true)+"</div>"+(ev.desc ? '<div class="ln mut dsc">'+esc(ev.desc)+"</div>" : "")+fullRes(r)+acts+"</div></div>";
   }
   const from = idxOf(new Date()), cnt = {ok:0, par:0, bad:0}, lines = [];
   for (let i=from; i<from+HORIZON; i++) {
@@ -324,63 +432,54 @@ function evCard(ev) {
     const [s,e] = recSpan(ev, i), r = evalI(s,e); cnt[r.status]++;
     if (r.status !== "ok") lines.push("<li>"+dshortI(i)+" — "+inlineRes(r)+"</li>");
   }
+  const col = cnt.bad && !cnt.ok && !cnt.par ? "bad" : (cnt.bad || cnt.par) ? "par" : "ok";
   const rule = (ev.freq==="w" ? "Toda " : (ev.nth==="L"?"Última ":ev.nth+"ª ")) + ev.days.map(i=>WD[i]).join(", ") + (ev.freq==="m"?" do mês":"") + " · " + ev.start + "–" + ev.end;
-  return '<div class="ev"><header><div><b>'+esc(ev.title)+'</b><br><span class="s">'+rule+"</span></div>"+acts+"</header>"
-    + '<div class="ln"><span class="ok">'+cnt.ok+' consegue ir</span> · <span class="par">'+cnt.par+' parcial</span> · <span class="bad">'+cnt.bad+' não consegue</span> <span class="s">nos próximos 6 meses</span></div>'
+  return '<div class="ec2"><span class="cd '+col+'"></span><div class="eb"><b>'+esc(ev.title)+'</b><div class="mut">'+rule+"</div>"
+    + (ev.desc ? '<div class="ln mut dsc">'+esc(ev.desc)+"</div>" : "")
+    + '<div class="ln"><span class="ok">'+cnt.ok+' consegue ir</span> · <span class="par">'+cnt.par+' parcial</span> · <span class="bad">'+cnt.bad+' não consegue</span> <span class="mut">nos próximos 6 meses</span></div>'
     + (lines.length ? "<details><summary>Ver dias com conflito</summary><ul>"+lines.join("")+"</ul></details>" : "")
-    + "</div>";
+    + acts+"</div></div>";
 }
+
+// ---------- abas e folhas ----------
+function showTab(t) {
+  tab = t;
+  document.querySelectorAll(".tab").forEach(s => s.classList.toggle("on", s.id === "tab-"+t));
+  document.querySelectorAll("#tabbar button").forEach(b => { if (b.dataset.t === t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+}
+let openSheet = null;
+function openS(id) {
+  closeS();
+  openSheet = id; $("#"+id).classList.add("open"); $("#ov").classList.add("on"); document.body.classList.add("lock");
+}
+function closeS() {
+  if (!openSheet) return;
+  $("#"+openSheet).classList.remove("open"); $("#ov").classList.remove("on"); document.body.classList.remove("lock");
+  if (openSheet === "sheet-ev") endEdit();
+  openSheet = null;
+}
+$("#ov").onclick = closeS;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeS(); });
 
 // ---------- telas ----------
 function renderIntro() {
   $("#intro").textContent = "A janela de trabalho começa "+dur(pre())+" antes do turno ("+cfg.prep+" min para se arrumar + 1h15 de ônibus) e termina 1h depois dele. Eventos que cruzam essa janela são marcados.";
 }
-function renderHome() {
-  const now = new Date(), ti = idxOf(now), nowAbs = ti*1440 + now.getHours()*60 + now.getMinutes();
-  const when = m => { const d = Math.floor(m/1440); return (d===ti ? "hoje " : d===ti+1 ? "amanhã " : dshortI(d)+" ")+fmt(m); };
-  const bl = busyList(ti-1, ti+45);
-  const act = bl.find(b => b.s <= nowAbs && nowAbs < b.e), nxt = bl.find(b => b.s > nowAbs);
-  let st;
-  if (act) st = '<span class="par st">Na janela de trabalho</span> (turno '+act.c.map(c => NAME[c]).join(" e ")+"), até "+when(act.e)+".";
-  else if (nxt) st = '<span class="ok st">Fora do trabalho.</span> Começa a se arrumar '+when(nxt.s)+" (turno "+nxt.c.map(c => NAME[c]).join(" e ")+").";
-  else st = '<span class="ok st">Fora do trabalho.</span>';
-  const dayRow = (i, lab) => {
-    const c = shiftOf(isoOf(i));
-    let t = '<div class="hr"><b>'+lab+", "+dshortI(i)+"</b> — "+(c ? NAME[c] : "sem escala");
-    if (HRS[c]) { const [a,b] = HRS[c]; t += '<div class="s">Se arrumar '+fmt(a-pre())+" · ônibus "+fmt(a-BUS)+" · crachá "+fmt(a)+" · saída "+fmt(b)+" · em casa "+fmt(b+POS)+"</div>"; }
-    return t+"</div>";
-  };
-  const isF = i => { const c = shiftOf(isoOf(i)); return c === "F" || c === "V"; };
-  let fol = "";
-  for (let i=ti; i<ti+90; i++) if (isF(i)) {
-    let j = i; while (isF(j+1)) j++;
-    const n = j-i+1;
-    fol = i === ti ? "Em folga até "+dshortI(j) : "Próxima folga: "+dshortI(i)+(n>1 ? " a "+dshortI(j) : "")+" ("+n+(n>1 ? " dias" : " dia")+")";
-    break;
-  }
-  const seen = new Set(), up = [];
-  for (let i=ti; i<ti+30 && up.length<4; i++) for (const it of dayItems(i)) {
-    if (seen.has(it.ev.id)) continue;
-    const r = it.ev.kind === "once" ? evalI(...onceSpan(it.ev)) : it.r;
-    if (r.e <= nowAbs) continue;
-    seen.add(it.ev.id); up.push({ev: it.ev, r});
-  }
-  $("#home").innerHTML = '<h2>Agora <span class="s">· letra '+cfg.letra+"</span></h2>"
-    + '<div class="ln" style="margin-top:0">'+st+"</div>"
-    + dayRow(ti,"Hoje") + dayRow(ti+1,"Amanhã")
-    + (fol ? '<div class="ln"><b>'+fol+"</b></div>" : "")
-    + "<h3>Próximos eventos</h3>"
-    + (up.length ? "<ul>"+up.slice(0,4).map(x => "<li>"+(x.r.wd ? "" : dshortI(Math.floor(x.r.s/1440))+" ")+esc(x.ev.title)+" "+fmtSeg(x.r.s,x.r.e,x.r.wd)+" — "+inlineRes(x.r)+"</li>").join("")+"</ul>" : '<p class="s">Nenhum evento nos próximos 30 dias.</p>');
-}
 function renderCal() {
-  $("#mt").textContent = cur.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  const mn = cur.toLocaleDateString("pt-BR",{month:"long"});
+  $("#mt").innerHTML = mn+' <span class="yr">'+cur.getFullYear()+"</span>";
   const first = cur.getDay(), todayK = key(new Date());
   let h = "";
   for (let i=0;i<42;i++) {
-    const d = new Date(cur.getFullYear(), cur.getMonth(), 1+i-first), k = key(d), c = shiftOf(k);
+    const d = new Date(cur.getFullYear(), cur.getMonth(), 1+i-first), k = key(d), c = shiftOf(k), ix = idxOf(d);
     const out = d.getMonth() !== cur.getMonth();
-    const dots = dayItems(idxOf(d)).map(x => '<span class="dot'+(x.r.status==="bad"?" x":x.r.status==="par"?" p":"")+'"></span>').join("");
-    h += '<button class="d '+(c==="V"?"F":(c||""))+(out?" out":"")+(fActive()&&!matches(k,idxOf(d))?" dim":"")+(k===sel?" sel":"")+(k===todayK?" hoje":"")+'" data-k="'+k+'"><span class="n">'+d.getDate()+'</span><span class="t">'+(c?(HRS[c]?NAME[c]:"folga"):"")+'</span><span class="dots">'+dots+'</span></button>';
+    const items = dayItems(ix);
+    const chips = items.slice(0,2).map(x => '<span class="ec '+x.r.status+'">'+esc(x.ev.title)+"</span>").join("");
+    const more = items.length > 2 ? '<span class="mr">+'+(items.length-2)+"</span>" : "";
+    const lab = dshortI(ix)+", "+(c ? NAME[c] : "sem escala")+(items.length ? ", "+items.length+(items.length===1?" evento":" eventos") : "");
+    h += '<button type="button" class="cell'+(out?" out":"")+(fActive()&&!matches(k,ix)?" dim":"")+(k===sel?" sel":"")+(k===todayK?" hoje":"")+'" data-k="'+k+'" aria-label="'+lab+'"><span class="num">'+d.getDate()+"</span>"
+      + (c ? '<span class="sp '+c+'">'+PILL[c]+"</span>" : "") + chips + more + "</button>";
   }
   $("#cal").innerHTML = h;
   renderFlt();
@@ -395,43 +494,98 @@ function matches(k, i) {
 }
 function renderFlt() {
   const chip = (attr, val, label, on, title) => '<button type="button" class="chip'+(on?" on":"")+'" '+attr+'="'+val+'" aria-pressed="'+on+'"'+(title?' title="'+title+'"':"")+">"+label+"</button>";
-  $("#fbar").innerHTML =
-    '<div class="row" style="margin-top:0">'+[["T","16h–00h"],["N","00h–08h"],["M","08h–16h"],["F","Folga"],["V","Viradinha"]].map(([v,l]) => chip("data-f",v,l,fset.has(v),v==="F"?"Inclui a viradinha":"")).join("")+"</div>"
-    + '<div class="row">'+[["all","Todos"],["with","Com eventos"],["without","Sem eventos"]].map(([v,l]) => chip("data-e",v,l,evf===v)).join("")
-    + (fActive() ? '<button type="button" class="chip" data-act="clear">Limpar filtros</button>' : "")
-    + chip("data-act","list",listOn?"Ocultar lista":"Ver em lista",listOn)+"</div>";
   const y = cur.getFullYear(), mo = cur.getMonth(), dm = new Date(y,mo+1,0).getDate(), hits = [];
   for (let n=1; n<=dm; n++) { const d = new Date(y,mo,n), k = key(d), i = idxOf(d); if (matches(k,i)) hits.push({i, c: shiftOf(k)}); }
   const mname = cur.toLocaleDateString("pt-BR",{month:"long"});
-  $("#fcnt").textContent = fActive() ? hits.length+(hits.length===1?" dia":" dias")+" em "+mname+" combinam com o filtro." : "";
+  const cnt = fActive() ? hits.length+(hits.length===1?" dia":" dias")+" em "+mname+" combinam com o filtro." : "";
+  $("#fcnt").textContent = cnt;
+  $("#flb").classList.toggle("act", fActive());
   let lh = "";
   if (listOn) {
-    if (!hits.length) lh = '<p class="s">Nenhum dia neste mês.</p>';
+    if (!hits.length) lh = '<p class="mut">Nenhum dia neste mês.</p>';
     else {
       const runs = [];
       for (const h of hits) { const l = runs[runs.length-1]; if (l && l.c === h.c && h.i === l.end+1) { l.end = h.i; l.n++; } else runs.push({c:h.c, start:h.i, end:h.i, n:1}); }
-      lh = "<ul>"+runs.map(r => "<li>"+dshortI(r.start)+(r.n>1?" a "+dshortI(r.end):"")+" — "+(r.c?NAME[r.c]:"sem escala")+(r.n>1?" ("+r.n+" dias)":"")+"</li>").join("")+"</ul>";
+      lh = '<div class="grp">'+runs.map(r => '<div class="rw"><span>'+dshortI(r.start)+(r.n>1?" a "+dshortI(r.end):"")+'</span><span class="mut">'+(r.c?NAME[r.c]:"sem escala")+(r.n>1?" · "+r.n+" dias":"")+"</span></div>").join("")+"</div>";
     }
   }
-  $("#lst").innerHTML = lh;
+  $("#flbody").innerHTML =
+    '<h2 style="margin-top:14px">Turno</h2><div class="chips">'+[["T","16h–00h"],["N","00h–08h"],["M","08h–16h"],["F","Folga"],["V","Viradinha"]].map(([v,l]) => chip("data-f",v,l,fset.has(v),v==="F"?"Inclui a viradinha":"")).join("")+"</div>"
+    + '<h2>Eventos</h2><div class="chips">'+[["all","Todos os dias"],["with","Com eventos"],["without","Sem eventos"]].map(([v,l]) => chip("data-e",v,l,evf===v)).join("")+"</div>"
+    + '<p class="foot" style="margin-left:2px">'+(cnt || "Os dias que não combinam ficam apagados no calendário.")+"</p>"
+    + '<h2>Lista do mês</h2><div class="chips">'+chip("data-act","list",listOn?"Ocultar lista":"Ver em lista",listOn)+"</div>"+lh;
 }
 function renderDet() {
   const i = idxOfIso(sel), c = shiftOf(sel);
-  let h = "<b>"+dshortI(i)+"</b> · "+(c?NAME[c]:"sem escala");
-  if (HRS[c]) h += '<br><span class="s">Ocupado das '+fmt(HRS[c][0]-pre())+(HRS[c][0]-pre()<0?" (dia anterior)":"")+" às "+fmt(HRS[c][1]+POS)+(HRS[c][1]+POS>=1440?" (dia seguinte)":"")+"</span>";
+  const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+  $("#dayh").textContent = dshortI(i);
+  let h = '<h3 class="dh" style="margin-top:12px">'+cap(longI(i))+"</h3><div class=\"grp\">";
+  h += '<div class="rw col"><div>'+(c ? '<span class="sp '+c+'">'+PILL[c]+"</span> " : "")+'<b>'+(c?NAME[c]:"Sem escala")+"</b></div>";
+  if (HRS[c]) h += '<div class="mut">Ocupado das '+fmt(HRS[c][0]-pre())+(HRS[c][0]-pre()<0?" (dia anterior)":"")+" às "+fmt(HRS[c][1]+POS)+(HRS[c][1]+POS>=1440?" (dia seguinte)":"")+"</div>";
+  h += "</div></div>";
   const items = dayItems(i);
-  if (items.length) h += "<ul>"+items.map(x => "<li>"+esc(x.ev.title)+" "+fmtSeg(x.r.s,x.r.e,x.r.wd)+(x.part?" (parte do evento)":"")+" — "+inlineRes(x.r)+"</li>").join("")+"</ul>";
-  h += '<div class="row">'+["","T","N","M","F"].map(o => '<button class="chip'+((ov[sel]||"")===o?" on":"")+'" data-o="'+o+'">'+(o?NAME[o]:"Automático")+"</button>").join("")+"</div>";
-  h += '<p class="s" style="margin-top:6px">Se a escala mudar num dia, ajuste acima. O restante continua automático.</p>';
-  $("#det").innerHTML = h;
+  h += "<h2>Compromissos</h2>";
+  if (!items.length) h += '<div class="grp"><div class="rw"><span class="mut">Nenhum compromisso neste dia.</span></div></div>';
+  else h += '<div class="grp">'+items.map(x => '<div class="rw col"><div><span class="cd '+x.r.status+'"></span> <b>'+esc(x.ev.title)+'</b> <span class="mut">'+fmtSeg(x.r.s,x.r.e,x.r.wd)+(x.part?" (parte do evento)":"")+"</span></div>"
+    + (x.ev.desc ? '<div class="mut dsc">'+esc(x.ev.desc)+"</div>" : "")
+    + "<div>"+inlineRes(x.r)+'</div><div class="acts" style="margin-top:0"><button class="tx" data-edit="'+x.ev.id+'" type="button">Editar</button></div></div>').join("")+"</div>";
+  h += '<h2>Turno deste dia</h2><div class="grp"><div class="rw col"><span class="mut">Se o turno deste dia mudou, ajuste aqui. O restante continua automático.</span><div class="chips">'
+    + ["","T","N","M","F"].map(o => '<button type="button" class="chip'+((ov[sel]||"")===o?" on":"")+'" data-o="'+o+'">'+(o?NAME[o]:"Automático")+"</button>").join("")+"</div></div></div>";
+  $("#daybody").innerHTML = h;
+}
+function renderHome() {
+  const now = new Date(), ti = idxOf(now), nowAbs = ti*1440 + now.getHours()*60 + now.getMinutes();
+  $("#hsub").textContent = longI(ti)+" · letra "+cfg.letra;
+  const when = m => { const d = Math.floor(m/1440); return (d===ti ? "hoje " : d===ti+1 ? "amanhã " : dshortI(d)+" ")+fmt(m); };
+  const bl = busyList(ti-1, ti+45);
+  const act = bl.find(b => b.s <= nowAbs && nowAbs < b.e), nxt = bl.find(b => b.s > nowAbs);
+  let st;
+  if (act) st = '<span class="par st">Na janela de trabalho</span> (turno '+act.c.map(c => NAME[c]).join(" e ")+"), até "+when(act.e)+".";
+  else if (nxt) st = '<span class="ok st">Fora do trabalho.</span> Começa a se arrumar '+when(nxt.s)+" (turno "+nxt.c.map(c => NAME[c]).join(" e ")+").";
+  else st = '<span class="ok st">Fora do trabalho.</span>';
+  const isF = i => { const c = shiftOf(isoOf(i)); return c === "F" || c === "V"; };
+  let folI = -1, folJ = -1;
+  for (let i=ti; i<ti+90; i++) if (isF(i)) { folI = i; folJ = i; while (isF(folJ+1)) folJ++; break; }
+  const seen = new Set(), up = [];
+  for (let i=ti; i<ti+30 && up.length<6; i++) for (const it of dayItems(i)) {
+    if (seen.has(it.ev.id)) continue;
+    const r = it.ev.kind === "once" ? evalI(...onceSpan(it.ev)) : it.r;
+    if (r.e <= nowAbs) continue;
+    seen.add(it.ev.id); up.push({ev: it.ev, r});
+  }
+  let n14 = 0, bad14 = 0;
+  for (let i=ti; i<ti+14; i++) for (const it of dayItems(i)) { if (it.part && i > ti) continue; n14++; if (it.r.status !== "ok") bad14++; }
+  const tile = (cls, lab, big, sub, go) => '<button type="button" class="tile '+cls+'" data-go="'+go+'"><span class="lb">'+lab+'</span><span><b class="big">'+big+'</b><span class="ts">'+sub+"</span></span></button>";
+  const shTile = (i, lab) => {
+    const c = shiftOf(isoOf(i));
+    return tile("t"+(c||"F"), lab, c === "V" ? "Viradinha" : c === "F" ? "Folga" : c ? NAME[c] : "Sem escala", HRS[c] ? "ônibus "+fmt(HRS[c][0]-BUS) : dshortI(i), "day:"+isoOf(i));
+  };
+  const folBig = folI < 0 ? "—" : folI === ti ? "Hoje" : folI === ti+1 ? "Amanhã" : (folI-ti)+" dias";
+  const folSub = folI < 0 ? "sem folga à vista" : dshortI(folI)+(folJ>folI ? " a "+dshortI(folJ) : "");
+  const dayGrp = (i, lab) => {
+    const c = shiftOf(isoOf(i));
+    let t = '<h2>'+lab+' <span class="mut" style="font-weight:400;font-size:15px">'+dshortI(i)+"</span></h2><div class=\"grp\">";
+    if (!HRS[c]) return t+'<div class="rw"><span>'+(c ? NAME[c] : "Sem escala")+"</span></div></div>";
+    const [a,b] = HRS[c];
+    const tm = v => fmt(v)+(v >= 1440 ? ' <span class="mut">(dia seguinte)</span>' : v < 0 ? ' <span class="mut">(dia anterior)</span>' : "");
+    const rows = [["Se arrumar", a-pre()],["Pegar o ônibus", a-BUS],["Bater o crachá", a],["Sair da fábrica", b],["Chegar em casa", b+POS]];
+    return t+rows.map(([l,v]) => '<div class="rw"><span><span class="cd" style="background:var(--'+c+');margin-right:10px"></span>'+l+'</span><span class="tm">'+tm(v)+"</span></div>").join("")+"</div>";
+  };
+  $("#home").innerHTML = '<div class="grp pad"><div class="ln" style="margin-top:0">'+st+"</div></div>"
+    + '<div class="tiles">'+shTile(ti,"Hoje")+shTile(ti+1,"Amanhã")
+    + tile("tB","Próxima folga",folBig,folSub,"folga")
+    + tile("tP","Próximos 14 dias", n14+(n14===1?" evento":" eventos"), n14 ? (bad14 ? bad14+" com conflito" : "nenhum conflito") : "agenda livre","ev")+"</div>"
+    + dayGrp(ti,"Hoje") + dayGrp(ti+1,"Amanhã")
+    + "<h2>Próximos eventos</h2>"
+    + (up.length ? '<div class="grp">'+up.slice(0,5).map(x => '<div class="rw col"><div><span class="cd '+x.r.status+'"></span> <b>'+esc(x.ev.title)+'</b></div><div class="mut">'+(x.r.wd ? "" : dshortI(Math.floor(x.r.s/1440))+" · ")+fmtSeg(x.r.s,x.r.e,x.r.wd)+"</div><div>"+inlineRes(x.r)+"</div></div>").join("")+"</div>" : '<div class="grp"><div class="rw"><span class="mut">Nenhum evento nos próximos 30 dias.</span></div></div>');
 }
 function renderEvs() {
-  if (!events.length) { $("#evs").innerHTML = '<p class="s">Nenhum evento ainda. Adicione um acima para ver se você consegue ir.</p>'; return; }
+  if (!events.length) { $("#evs").innerHTML = '<div class="empty">Nenhum evento ainda.<br>Toque em “+ Novo” para ver se você consegue ir.</div>'; return; }
   const once = events.filter(e => e.kind === "once").sort((a,b) => onceSpan(a)[0]-onceSpan(b)[0]);
   const rec = events.filter(e => e.kind !== "once");
   let h = "";
-  if (once.length) h += (rec.length ? "<h3>Datas específicas e viagens</h3>" : "") + once.map(evCard).join("");
-  if (rec.length) h += (once.length ? "<h3>Recorrentes</h3>" : "") + rec.map(evCard).join("");
+  if (once.length) h += "<h2 style=\"margin-top:6px\">Datas específicas e viagens</h2><div class=\"grp\">"+once.map(e => evCard(e)).join("")+"</div>";
+  if (rec.length) h += "<h2"+(once.length?"":" style=\"margin-top:6px\"")+">Recorrentes</h2><div class=\"grp\">"+rec.map(e => evCard(e)).join("")+"</div>";
   $("#evs").innerHTML = h;
 }
 function renderCfg() {
@@ -439,8 +593,8 @@ function renderCfg() {
   $("#letra").value = cfg.letra;
   $("#acy").innerHTML = cfg.cycles.map((c,i) => '<option value="'+(i+1)+'"'+(cfg.anchor.cycle===i+1?" selected":"")+">Ciclo "+(i+1)+"</option>").join("");
   $("#adt").value = cfg.anchor.date;
-  $("#cyc").innerHTML = cfg.cycles.map((c,i) => '<div class="cy"><div class="cyh"><b>Ciclo '+(i+1)+"</b>"+(cfg.cycles.length>1 ? '<button class="del" data-rm="'+i+'">Remover</button>' : "")+'</div><div class="cyg">'
-    + [["T","16h–00h"],["N","00h–08h"],["M","08h–16h"],["F","Folga"]].map(([k,l]) => '<div><label for="c'+i+k+'">'+l+'</label><input type="number" id="c'+i+k+'" data-cy="'+i+'" data-k="'+k+'" min="0" max="30" value="'+c[k]+'" inputmode="numeric"></div>').join("")
+  $("#cyc").innerHTML = cfg.cycles.map((c,i) => '<div class="cy"><div class="cyh"><b>Ciclo '+(i+1)+"</b>"+(cfg.cycles.length>1 ? '<button class="tx red" data-rm="'+i+'" type="button">Remover</button>' : "")+'</div><div class="cyg">'
+    + [["T","16h–00h"],["N","00h–08h"],["M","08h–16h"],["F","Folga"]].map(([k,l]) => '<div><label for="c'+i+k+'">'+l+'</label><input class="in" type="number" id="c'+i+k+'" data-cy="'+i+'" data-k="'+k+'" min="0" max="30" value="'+c[k]+'" inputmode="numeric"></div>').join("")
     + "</div></div>").join("");
   $("#cysum").textContent = cfg.cycles.map((c,i) => "Ciclo "+(i+1)+": "+cyLen(c)+" dias").join(" · ")+" · sequência completa: "+PAT.length+" dias";
   const n = Object.keys(ov).length;
@@ -448,85 +602,120 @@ function renderCfg() {
 }
 const all = () => { renderIntro(); renderHome(); renderCal(); renderDet(); renderEvs(); renderCfg(); };
 
-// ---------- formulário de eventos ----------
+// ---------- formulário de eventos (folha) ----------
 function setMode(m) {
   mode = m;
   $("#f-once").hidden = m !== "once"; $("#f-rec").hidden = m !== "rec";
   $("#m-once").classList.toggle("on", m === "once"); $("#m-rec").classList.toggle("on", m === "rec");
   $("#err").textContent = "";
 }
-function endEdit() {
-  editId = null; $("#fh").textContent = "Novo evento"; $("#add").textContent = "Adicionar e ver resultado"; $("#cancel").hidden = true;
-}
-function startEdit(id) {
-  const ev = events.find(x => String(x.id) === String(id)); if (!ev) return;
-  editId = ev.id; setMode(ev.kind === "once" ? "once" : "rec"); $("#ti").value = ev.title;
-  if (ev.kind === "once") { $("#sd").value = ev.sd; $("#st1").value = ev.st; $("#ed").value = ev.ed; $("#et1").value = ev.et; }
-  else {
-    $("#fq").value = ev.freq; $("#nthw").hidden = ev.freq !== "m"; $("#nth").value = ev.nth;
-    document.querySelectorAll("#wk input").forEach(i => { i.checked = ev.days.includes(Number(i.value)); });
-    $("#st").value = ev.start; $("#en").value = ev.end;
+function endEdit() { editId = null; }
+function openEv(id) {
+  openS("sheet-ev");
+  sheetMode = "form"; $("#sf").hidden = false; $("#sres").hidden = true; $("#sc").hidden = false; $("#err").textContent = "";
+  const ev = id ? events.find(x => String(x.id) === String(id)) : null;
+  document.querySelectorAll("#wk input").forEach(i => { i.checked = false; });
+  $("#fq").value = "w"; $("#nthw").hidden = true; $("#nth").value = "1";
+  if (ev) {
+    editId = ev.id; setMode(ev.kind === "once" ? "once" : "rec"); $("#ti").value = ev.title; $("#de").value = ev.desc || "";
+    if (ev.kind === "once") { $("#sd").value = ev.sd; $("#st1").value = ev.st; $("#ed").value = ev.ed; $("#et1").value = ev.et; }
+    else {
+      $("#fq").value = ev.freq; $("#nthw").hidden = ev.freq !== "m"; $("#nth").value = ev.nth;
+      document.querySelectorAll("#wk input").forEach(i => { i.checked = ev.days.includes(Number(i.value)); });
+      $("#st").value = ev.start; $("#en").value = ev.end;
+    }
+    $("#fh").textContent = "Editar evento"; $("#sa").textContent = "Salvar";
+  } else {
+    editId = null; setMode("once"); $("#ti").value = ""; $("#de").value = "";
+    $("#sd").value = $("#ed").value = sel; $("#st1").value = "19:00"; $("#et1").value = "21:00"; $("#st").value = "19:00"; $("#en").value = "21:00";
+    $("#fh").textContent = "Novo evento"; $("#sa").textContent = "Adicionar";
   }
-  $("#fh").textContent = "Editar evento"; $("#add").textContent = "Salvar alterações"; $("#cancel").hidden = false; $("#res").innerHTML = "";
-  $("#ti").scrollIntoView({block:"center"}); $("#ti").focus();
 }
-$("#wd").innerHTML = WD.map(w => '<div class="wd">'+w+"</div>").join("");
+function showRes(ev) {
+  sheetMode = "res"; $("#sf").hidden = true; $("#sres").hidden = false; $("#sc").hidden = true;
+  $("#fh").textContent = "Resultado"; $("#sa").textContent = "Concluir";
+  $("#sres").innerHTML = '<div class="grp">'+evCard(ev,true)+'</div><p class="foot">Este evento já está salvo. Você pode editá-lo ou excluí-lo na aba Eventos.</p>';
+}
+$("#wd").innerHTML = WD.map(w => "<div>"+w+"</div>").join("");
 $("#wk").innerHTML = WD.map((w,i) => '<label><input type="checkbox" value="'+i+'">'+w+"</label>").join("");
-$("#sd").value = $("#ed").value = key(new Date());
 $("#m-once").onclick = () => setMode("once");
 $("#m-rec").onclick = () => setMode("rec");
 $("#sd").onchange = () => { if (!$("#ed").value || $("#ed").value < $("#sd").value) $("#ed").value = $("#sd").value; };
-$("#pv").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()-1, 1); renderCal(); };
-$("#nx").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1); renderCal(); };
-$("#fbar").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.f) { fset.has(b.dataset.f) ? fset.delete(b.dataset.f) : fset.add(b.dataset.f); }
-  else if (b.dataset.e) evf = b.dataset.e;
-  else if (b.dataset.act === "clear") { fset.clear(); evf = "all"; }
-  else if (b.dataset.act === "list") listOn = !listOn;
-  renderCal();
-};
-$("#cal").onclick = e => { const b = e.target.closest(".d"); if (!b) return; sel = b.dataset.k; renderCal(); renderDet(); };
-$("#det").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; if (b.dataset.o) ov[sel] = b.dataset.o; else delete ov[sel]; save(); all(); };
 $("#fq").onchange = () => { $("#nthw").hidden = $("#fq").value !== "m"; };
-const onAct = e => {
-  const d = e.target.closest("[data-del]"), ed = e.target.closest("[data-edit]");
-  if (ed) { startEdit(ed.dataset.edit); return; }
-  if (!d) return;
-  events = events.filter(x => String(x.id) !== d.dataset.del);
-  if (String(editId) === d.dataset.del) endEdit();
-  save(); $("#res").innerHTML = ""; all();
-};
-$("#evs").onclick = onAct; $("#res").onclick = onAct;
-$("#cancel").onclick = () => { endEdit(); $("#ti").value = ""; $("#err").textContent = ""; };
-$("#add").onclick = () => {
-  const title = $("#ti").value.trim(), err = t => { $("#err").textContent = t; };
+$("#newb").onclick = () => openEv(); $("#newb2").onclick = () => openEv();
+$("#sc").onclick = closeS;
+$("#sa").onclick = () => {
+  if (sheetMode === "res") { closeS(); return; }
+  const title = $("#ti").value.trim(), desc = $("#de").value.trim(), err = t => { $("#err").textContent = t; };
   if (!title) return err("Dê um nome ao evento.");
   const id = editId || Date.now();
   let ev;
   if (mode === "once") {
     const sd = $("#sd").value, ed = $("#ed").value, st = $("#st1").value, et = $("#et1").value;
     if (!sd || !ed || !st || !et) return err("Informe a data e a hora de início e de fim.");
-    ev = {id, kind:"once", title, sd, st, ed, et};
+    ev = {id, kind:"once", title, desc, sd, st, ed, et};
     const [s,e] = onceSpan(ev);
     if (e <= s) return err("O fim precisa ser depois do início.");
   } else {
     const days = [...document.querySelectorAll("#wk input:checked")].map(i => Number(i.value));
     if (!days.length) return err("Escolha pelo menos um dia da semana.");
     if (!$("#st").value || !$("#en").value) return err("Informe o horário de início e de fim.");
-    ev = {id, kind:"rec", title, freq: $("#fq").value, nth: $("#nth").value, days, start: $("#st").value, end: $("#en").value};
-    document.querySelectorAll("#wk input").forEach(i => i.checked = false);
+    ev = {id, kind:"rec", title, desc, freq: $("#fq").value, nth: $("#nth").value, days, start: $("#st").value, end: $("#en").value};
   }
   err("");
   if (editId) events = events.map(x => x.id === editId ? ev : x); else events.push(ev);
-  endEdit(); $("#ti").value = "";
-  save(); all();
-  $("#res").innerHTML = "<h2>Resultado</h2>"+evCard(ev);
-  $("#res").scrollIntoView({block:"nearest"});
+  editId = null; save(); all(); showRes(ev);
+  $("#sheet-ev .sb").scrollTop = 0;
 };
 
+// ---------- navegação e interações ----------
+$("#tabbar").onclick = e => { const b = e.target.closest("button"); if (b) showTab(b.dataset.t); };
+$("#pv").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()-1, 1); renderCal(); };
+$("#nx").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1); renderCal(); };
+$("#todayb").onclick = () => { const n = new Date(); cur = new Date(n.getFullYear(), n.getMonth(), 1); sel = key(n); renderCal(); renderDet(); };
+$("#cal").onclick = e => { const b = e.target.closest(".cell"); if (!b) return; sel = b.dataset.k; renderCal(); renderDet(); openS("sheet-day"); $("#daybody").scrollTop = 0; };
+let tx = 0, ty = 0;
+$("#cal").addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+$("#cal").addEventListener("touchend", e => {
+  const t = e.changedTouches[0], dx = t.clientX-tx, dy = t.clientY-ty;
+  if (Math.abs(dx) > 60 && Math.abs(dy) < 45) { cur = new Date(cur.getFullYear(), cur.getMonth()+(dx<0?1:-1), 1); renderCal(); }
+}, {passive:true});
+$("#daybody").onclick = e => {
+  const ed = e.target.closest("[data-edit]"); if (ed) { openEv(ed.dataset.edit); return; }
+  const b = e.target.closest("[data-o]"); if (!b) return;
+  if (b.dataset.o) ov[sel] = b.dataset.o; else delete ov[sel];
+  save(); all();
+};
+$("#dayd").onclick = closeS;
+$("#dayn").onclick = () => openEv();
+$("#flb").onclick = () => openS("sheet-fl");
+$("#fld").onclick = closeS;
+$("#flc").onclick = () => { fset.clear(); evf = "all"; renderCal(); };
+$("#flbody").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.f) { fset.has(b.dataset.f) ? fset.delete(b.dataset.f) : fset.add(b.dataset.f); }
+  else if (b.dataset.e) evf = b.dataset.e;
+  else if (b.dataset.act === "list") listOn = !listOn;
+  renderCal();
+};
+$("#home").onclick = e => {
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  const g = b.dataset.go;
+  if (g.startsWith("day:")) { sel = g.slice(4); const d = new Date(idxOfIso(sel)*DAY); cur = new Date(d.getUTCFullYear(), d.getUTCMonth(), 1); renderCal(); renderDet(); showTab("cal"); }
+  else if (g === "folga") { fset = new Set(["F"]); evf = "all"; cur = new Date(new Date().getFullYear(), new Date().getMonth(), 1); renderCal(); showTab("cal"); }
+  else if (g === "ev") showTab("ev");
+};
+const onAct = e => {
+  const d = e.target.closest("[data-del]"), ed = e.target.closest("[data-edit]");
+  if (ed) { openEv(ed.dataset.edit); return; }
+  if (!d) return;
+  events = events.filter(x => String(x.id) !== d.dataset.del);
+  save(); all();
+};
+$("#evs").onclick = onAct;
+
 // ---------- ajustes ----------
-const cfgChanged = () => { rebuild(); save(); $("#res").innerHTML = ""; all(); };
+const cfgChanged = () => { rebuild(); save(); all(); };
 $("#prep").onchange = () => {
   const v = Math.round(Number($("#prep").value));
   cfg.prep = Number.isFinite(v) ? Math.min(300, Math.max(0, v)) : 45;
