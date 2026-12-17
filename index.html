@@ -23,7 +23,7 @@
   --onT:#000;--onN:#fff;--onM:#000;
   --ok:#34c759;--par:#ff9500;--bad:#ff3b30;
   --okt:#1c7c35;--part:#a65a00;--badt:#c4271d;
-  --okbg:rgba(52,199,89,.2);--parbg:rgba(255,149,0,.22);--badbg:rgba(255,59,48,.18);
+  --okbg:rgba(52,199,89,.2);--parbg:rgba(255,149,0,.22);--badbg:rgba(255,59,48,.18);--bluet:#0055cc;--bluebg:rgba(0,122,255,.16);
   --tT:#e26d00;--tN:#5856d6;--tM:#1f9d43;--tF:#636366;--tB:#007aff;--tP:#af52de;
 }
 @media (prefers-color-scheme:dark){:root{
@@ -32,7 +32,7 @@
   --T:#ff9f0a;--N:#6e6cf0;--M:#30d158;--F:#98989d;
   --ok:#30d158;--par:#ff9f0a;--bad:#ff453a;
   --okt:#4be07a;--part:#ffb340;--badt:#ff6a60;
-  --okbg:rgba(48,209,88,.24);--parbg:rgba(255,159,10,.26);--badbg:rgba(255,69,58,.26);
+  --okbg:rgba(48,209,88,.24);--parbg:rgba(255,159,10,.26);--badbg:rgba(255,69,58,.26);--bluet:#64b0ff;--bluebg:rgba(10,132,255,.3);
   --tB:#0a84ff;--tP:#bf5af2;
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -79,6 +79,9 @@ h2{font-size:20px;margin:22px 0 8px;font-weight:700;letter-spacing:-.01em}
 .rw .sp{display:inline-block;padding:1px 7px;font-size:12px}
 .ec{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:break-word;word-break:normal;font-size:9px;font-weight:600;letter-spacing:-.01em;line-height:1.25;padding:1px 2px;border-radius:3px}
 .ec.ok{background:var(--okbg);color:var(--okt)}.ec.par{background:var(--parbg);color:var(--part)}.ec.bad{background:var(--badbg);color:var(--badt)}
+.ec.tr{-webkit-line-clamp:1;line-clamp:1;background:var(--bluebg);color:var(--bluet)}
+.ec.tr.done{background:var(--okbg);color:var(--okt)}
+.dchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dchip{border:0;border-radius:16px;min-width:40px;height:34px;padding:0 10px;font:inherit;font-size:14px;background:var(--fill);color:var(--lab)}.dchip.on{background:var(--blue);color:#fff}
 .mr{font-size:9px;text-align:center;color:var(--lab2)}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 2px 0;font-size:12.5px;color:var(--lab2)}
 .lg span{display:inline-flex;align-items:center;gap:5px}
@@ -204,6 +207,11 @@ input.num{width:84px;text-align:right}
 <div class="grp"><div class="rw"><label class="rl" for="prep">Tempo para se arrumar</label><span class="rv"><input class="in num" type="number" id="prep" min="0" max="300" step="5" inputmode="numeric"><span class="mut">min</span></span></div></div>
 <p class="foot" id="intro"></p>
 
+<h2>Treinos</h2>
+<p class="foot" style="margin-top:0">Quantas vezes por semana (de segunda a domingo) e em que horário. O app escolhe os dias em que você consegue ir e coloca no calendário.</p>
+<div id="trs"></div>
+<div class="grp"><button class="rw btn" id="addtr" type="button">Adicionar treino</button></div>
+
 <h2>Minha escala</h2>
 <div class="grp">
 <div class="rw"><label class="rl" for="letra">Minha letra</label><select class="in" id="letra"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
@@ -312,6 +320,7 @@ const save = () => { try {
   localStorage.setItem("turnos_ov", JSON.stringify(ov));
   localStorage.setItem("turnos_ev", JSON.stringify(events));
   localStorage.setItem("turnos_cfg", JSON.stringify(cfg));
+  localStorage.setItem("turnos_tr", JSON.stringify(TR));
 } catch(e) {} };
 
 // ---------- escala a partir dos ciclos ----------
@@ -333,11 +342,11 @@ const shiftOf = k => ov[k] || patCode(k) || null;
 rebuild();
 
 // ---------- núcleo: intervalos ocupados e avaliação de um evento ----------
-function busyList(i0, i1) {
+function busyList(i0, i1, tight) {
   const a = [];
   for (let i=i0-1; i<=i1+1; i++) {
     const c = shiftOf(isoOf(i));
-    if (HRS[c]) a.push({s: i*1440+HRS[c][0]-pre(), e: i*1440+HRS[c][1]+POS, c:[c]});
+    if (HRS[c]) a.push({s: i*1440+HRS[c][0]-pre(), e: i*1440+HRS[c][1]+(tight && c === "M" ? 0 : POS), c:[c]});
   }
   a.sort((x,y) => x.s-y.s);
   const m = [];
@@ -441,6 +450,150 @@ function evCard(ev, noActs) {
     + acts+"</div></div>";
 }
 
+// ---------- treinos (meta semanal) ----------
+const defHabits = () => { const f = key(new Date()); return [
+  {id:"h1", name:"Crossfit", per:3, mode:"fixed", start:"17:00", end:"18:00", dur:60, pref:"18:00", wFrom:"06:00", wTo:"22:00", margin:10, tightM:true, days:[1,2,3,4,5], from:f},
+  {id:"h2", name:"Musculação", per:2, mode:"flex", start:"17:00", end:"18:00", dur:60, pref:"18:00", wFrom:"06:00", wTo:"22:00", margin:10, tightM:true, days:[1,2,3,4,5], from:f}]; };
+let TR = {habits:[], plan:{}}, SHORT = {};
+try { const t = JSON.parse(localStorage.getItem("turnos_tr")||"null"); if (t && Array.isArray(t.habits)) TR = {habits:t.habits, plan:t.plan||{}}; else TR.habits = defHabits(); } catch(e) { TR.habits = defHabits(); }
+TR.habits.forEach(h => { if (!Array.isArray(h.days) || !h.days.length) h.days = [1,2,3,4,5]; });
+const mondayOf = i => i - ((dateOf(i).getDay()+6)%7);
+function evSpans(i) {
+  const out = [];
+  for (const ev of events) {
+    if (ev.kind === "once") { const [s,e] = onceSpan(ev); if (s < (i+1)*1440 && e > i*1440) out.push([s,e]); }
+    else if (occursRec(ev, dateOf(i))) out.push(recSpan(ev, i));
+  }
+  return out;
+}
+function takenOf(h, i) {
+  const out = [];
+  for (const g of TR.habits) { if (g === h) continue; const x = (TR.plan[g.id]||{})[isoOf(i)]; if (x && x.status !== "skip") out.push([i*1440+mins(x.st), i*1440+mins(x.en)]); }
+  return out;
+}
+function slotOk(h, i, a, b, taken) {
+  const s = i*1440+a-h.margin, e = i*1440+b+h.margin, nw = new Date();
+  if (s < idxOf(nw)*1440+nw.getHours()*60+nw.getMinutes()) return false;
+  if (busyList(i-1, i+1, h.tightM).some(x => x.s < e && x.e > s)) return false;
+  for (let k=i-1; k<=i+1; k++) if (evSpans(k).some(x => x[0] < e && x[1] > s)) return false;
+  return !taken.some(x => x[0] < e && x[1] > s);
+}
+function slotFor(h, i, taken) {
+  if (h.mode === "fixed") { const a = mins(h.start), b = mins(h.end); return slotOk(h,i,a,b,taken) ? {st:h.start, en:h.end} : null; }
+  const d = h.dur, lo = mins(h.wFrom), hi = mins(h.wTo)-d, pf = mins(h.pref); let best = null;
+  for (let a=lo; a<=hi; a+=30) { if (!slotOk(h,i,a,a+d,taken)) continue; const dist = Math.abs(a-pf); if (!best || dist < best.dist) best = {dist, a}; }
+  return best ? {st:fmt(best.a), en:fmt(best.a+d)} : null;
+}
+const combos = (arr, k) => { if (k === 0) return [[]]; if (arr.length < k) return []; const [h, ...t] = arr; return combos(t, k-1).map(c => [h, ...c]).concat(combos(t, k)); };
+// custo de um conjunto de dias (menor = melhor): evita turno da noite, dias seguidos e espalha pela semana
+function dayCost(c, fixed, other, prevLast) {
+  const days = [...c.map(x => x.i), ...fixed].sort((a,b) => a-b); let cost = 0;
+  c.forEach(x => { if (x.n) cost += 3; if (other.has(x.i-1) || other.has(x.i+1)) cost += 1; });
+  const seq = prevLast != null ? [prevLast, ...days] : days;
+  for (let j=1; j<seq.length; j++) { const g = seq[j]-seq[j-1]; if (g === 1) cost += 5; else if (g >= 2) cost -= Math.min(g,3)*.2; }
+  return cost + c.reduce((a,x) => a+x.i, 0)*.0001;
+}
+const upTo = (arr, k) => { let o = []; for (let n=0; n<=Math.min(k,arr.length); n++) o = o.concat(combos(arr, n)); return o; };
+// planeja as duas (ou mais) modalidades juntas: dias permitidos, nunca duas modalidades no mesmo dia, o máximo de sessões possível
+function replan() {
+  const before = JSON.stringify(TR.plan), today = idxOf(new Date()), w0 = mondayOf(today);
+  SHORT = {};
+  for (const h of TR.habits) if (!TR.plan[h.id]) TR.plan[h.id] = {};
+  for (const id of Object.keys(TR.plan)) if (!TR.habits.some(h => h.id === id)) delete TR.plan[id];
+  for (const h of TR.habits) { const P = TR.plan[h.id]; for (const k of Object.keys(P)) if (P[k].status === "plan" && !P[k].manual && idxOfIso(k) >= today) delete P[k]; }
+  for (let w=0; w<16; w++) {
+    const ws = w0+7*w, info = [];
+    const takenDay = new Set();
+    for (const h of TR.habits) for (let i=ws; i<ws+7; i++) { const x = TR.plan[h.id][isoOf(i)]; if (x && x.status !== "skip") takenDay.add(i); }
+    for (const h of TR.habits) {
+      const P = TR.plan[h.id], hf = idxOfIso(h.from || key(new Date()));
+      const fixed = []; for (let i=ws; i<ws+7; i++) { const x = P[isoOf(i)]; if (x && x.status !== "skip") fixed.push(i); }
+      const need = h.per-fixed.length; if (need <= 0) continue;
+      const cands = [];
+      for (let i=Math.max(ws,today,hf); i<ws+7; i++) {
+        if (P[isoOf(i)] || takenDay.has(i) || !h.days.includes(dateOf(i).getDay())) continue;
+        const sl = slotFor(h, i, takenOf(h,i)); if (sl) cands.push({i, sl, n: shiftOf(isoOf(i)) === "N"});
+      }
+      let prevLast = null;
+      for (let i=ws-1; i>=ws-7; i--) { const x = P[isoOf(i)]; if (x && x.status !== "skip") { prevLast = i; break; } }
+      info.push({h, hf, fixed, need, cands, prevLast});
+    }
+    let best = null;
+    (function rec(k, used, pick, cost) {
+      if (best && cost >= best.cost) return;
+      if (k === info.length) { best = {cost, pick}; return; }
+      const f = info[k], av = f.cands.filter(c => !used.has(c.i));
+      const other = new Set(used); info.forEach((g,j) => { if (j !== k) g.fixed.forEach(d => other.add(d)); });
+      for (const c of upTo(av, f.need)) {
+        const nu = new Set(used); c.forEach(x => nu.add(x.i));
+        rec(k+1, nu, pick.concat([c]), cost + (f.need-c.length)*1000 + dayCost(c, f.fixed, other, f.prevLast));
+      }
+    })(0, new Set(), [], 0);
+    if (!best) continue;
+    info.forEach((f, k) => {
+      const P = TR.plan[f.h.id], ch = best.pick[k];
+      ch.forEach(c => { P[isoOf(c.i)] = {st:c.sl.st, en:c.sl.en, status:"plan"}; });
+      if (ch.length < f.need && f.hf <= ws) SHORT[f.h.id+":"+ws] = f.need-ch.length;
+    });
+  }
+  if (JSON.stringify(TR.plan) !== before) save();
+}
+const enState = (x, i) => x.status === "skip" ? "skip" : (x.status === "done" || i < idxOf(new Date()) ? "done" : "plan");
+const trDay = i => { const out = []; for (const h of TR.habits) { const x = (TR.plan[h.id]||{})[isoOf(i)]; if (x) out.push({h, x, ss: enState(x,i)}); } return out.sort((a,b) => mins(a.x.st)-mins(b.x.st)); };
+function wkStats(h, ws) {
+  let done = 0; const plan = [];
+  for (let i=ws; i<ws+7; i++) { const x = (TR.plan[h.id]||{})[isoOf(i)]; if (!x) continue; const s = enState(x,i); if (s === "done") done++; else if (s === "plan") plan.push(i); }
+  return {done, plan, short: SHORT[h.id+":"+ws] || 0};
+}
+const dfltSlot = h => h.mode === "fixed" ? {st:h.start, en:h.end} : {st:h.pref, en:fmt(mins(h.pref)+h.dur)};
+function trAct(code) {
+  const [a, hid] = code.split(":"), h = TR.habits.find(x => x.id === hid); if (!h) return;
+  const P = TR.plan[hid] = TR.plan[hid] || {}, i = idxOfIso(sel), x = P[sel], today = idxOf(new Date());
+  if (a === "skip" && x) x.status = "skip";
+  else if (a === "done") { if (x) x.status = "done"; else { const sl = (i >= today && slotFor(h,i,takenOf(h,i))) || dfltSlot(h); P[sel] = {st:sl.st, en:sl.en, status:"done", manual:true}; } }
+  else if (a === "undo" && x) x.status = "plan";
+  else if (a === "add") { const sl = slotFor(h,i,takenOf(h,i)); if (sl) P[sel] = {st:sl.st, en:sl.en, status:"plan", manual:true}; }
+  else if (a === "del") delete P[sel];
+  replan(); save(); all();
+}
+function trSheetHtml(i) {
+  if (!TR.habits.length) return "";
+  const today = idxOf(new Date()), ws = mondayOf(i), iso = isoOf(i), b = (act, id, label, red) => '<button class="tx'+(red?" red":"")+'" data-tr="'+act+":"+id+'" type="button">'+label+"</button>";
+  let h = '<h2>Treinos</h2><div class="grp">';
+  for (const t of TR.habits) {
+    const x = (TR.plan[t.id]||{})[iso], w = wkStats(t, ws), nm = "<b>"+esc(t.name)+"</b>";
+    const prog = '<div class="mut">Semana: '+w.done+" feitos · "+w.plan.length+" planejados · meta "+t.per+"</div>";
+    let line, btn = "";
+    if (x) {
+      const ss = enState(x, i), tm = ' <span class="mut">'+x.st+"–"+x.en;
+      if (ss === "plan") { line = '<span class="cd" style="background:var(--blue)"></span> '+nm+tm+" · planejado</span>"; btn = b("done",t.id,"Feito")+b("skip",t.id,"Não vou",1); }
+      else if (ss === "done") { line = '<span class="cd ok"></span> '+nm+tm+" · feito</span>"; btn = i < today ? b("skip",t.id,"Não fui",1) : b("undo",t.id,"Desfazer"); }
+      else { line = '<span class="cd" style="background:var(--F)"></span> '+nm+tm+" · não vou</span>"; btn = b("done",t.id,"Feito")+b("del",t.id,"Remover",1); }
+    } else if (i >= today) {
+      const sl = slotFor(t, i, takenOf(t,i));
+      line = nm+(sl ? ' <span class="mut">pode treinar '+sl.st+"–"+sl.en+"</span>" : ' <span class="mut">sem horário possível neste dia</span>');
+      if (sl) btn = b("add",t.id,"Treinar neste dia");
+    } else { line = nm; btn = b("done",t.id,"Marcar como feito"); }
+    h += '<div class="rw col"><div>'+line+"</div>"+prog+(btn ? '<div class="acts" style="margin-top:0">'+btn+"</div>" : "")+"</div>";
+  }
+  return h+"</div>";
+}
+function renderTr() {
+  $("#trs").innerHTML = TR.habits.map(h => {
+    const f = (label, html) => '<div class="rw"><span class="rl">'+label+'</span><span class="rv">'+html+"</span></div>";
+    const at = k => ' data-th="'+h.id+'" data-f="'+k+'"';
+    const num = (k, mn, mx, st) => '<input class="in num" type="number"'+at(k)+' min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+h[k]+'" inputmode="numeric">';
+    const tm = k => '<input class="in" type="time"'+at(k)+' value="'+h[k]+'">';
+    return '<div class="grp" style="margin-top:10px"><div class="rw"><input class="in wide" type="text"'+at("name")+' value="'+esc(h.name)+'" aria-label="Nome do treino"><button class="tx red" data-trdel="'+h.id+'" type="button">Remover</button></div>'
+      + f("Vezes por semana", num("per",1,7,1))
+      + f("Horário", '<select class="in"'+at("mode")+'><option value="fixed"'+(h.mode==="fixed"?" selected":"")+'>Fixo</option><option value="flex"'+(h.mode==="flex"?" selected":"")+">O app escolhe</option></select>")
+      + (h.mode === "fixed" ? f("Início", tm("start"))+f("Fim", tm("end")) : f("Duração (min)", num("dur",15,240,15))+f("Horário preferido", tm("pref"))+f("Pode ir a partir de", tm("wFrom"))+f("Pode ir até", tm("wTo")))
+      + '<div class="rw col"><span class="rl">Dias permitidos</span><div class="dchips">'+[1,2,3,4,5,6,0].map(d => '<button type="button" class="dchip'+(h.days.includes(d)?" on":"")+'" data-dh="'+h.id+'|'+d+'" aria-pressed="'+h.days.includes(d)+'">'+WD[d]+"</button>").join("")+"</div></div>"
+      + f("Deslocamento (min)", num("margin",0,120,5))
+      + '<label class="rw" style="cursor:pointer"><span class="rl">Vou direto depois do turno 08h–16h</span><input type="checkbox"'+at("tightM")+(h.tightM?" checked":"")+"></label></div>";
+  }).join("");
+}
+
 // ---------- abas e folhas ----------
 function showTab(t) {
   tab = t;
@@ -475,9 +628,12 @@ function renderCal() {
     const d = new Date(cur.getFullYear(), cur.getMonth(), 1+i-first), k = key(d), c = shiftOf(k), ix = idxOf(d);
     const out = d.getMonth() !== cur.getMonth();
     const items = dayItems(ix);
-    const chips = items.slice(0,2).map(x => '<span class="ec '+x.r.status+'">'+esc(x.ev.title)+"</span>").join("");
-    const more = items.length > 2 ? '<span class="mr">+'+(items.length-2)+"</span>" : "";
-    const lab = dshortI(ix)+", "+(c ? NAME[c] : "sem escala")+(items.length ? ", "+items.length+(items.length===1?" evento":" eventos") : "");
+    const tr = trDay(ix).filter(x => x.ss !== "skip");
+    const chipsAll = items.map(x => '<span class="ec '+x.r.status+'">'+esc(x.ev.title)+"</span>").concat(tr.map(x => '<span class="ec tr '+x.ss+'">'+(x.ss==="done"?"✓ ":"")+esc(x.h.name)+"</span>"));
+    const chips = chipsAll.slice(0,2).join("");
+    const more = chipsAll.length > 2 ? '<span class="mr">+'+(chipsAll.length-2)+"</span>" : "";
+    const nTot = items.length+tr.length;
+    const lab = dshortI(ix)+", "+(c ? NAME[c] : "sem escala")+(nTot ? ", "+nTot+(nTot===1?" compromisso":" compromissos") : "");
     h += '<button type="button" class="cell'+(out?" out":"")+(fActive()&&!matches(k,ix)?" dim":"")+(k===sel?" sel":"")+(k===todayK?" hoje":"")+'" data-k="'+k+'" aria-label="'+lab+'"><span class="num">'+d.getDate()+"</span>"
       + (c ? '<span class="sp '+c+'">'+PILL[c]+"</span>" : "") + chips + more + "</button>";
   }
@@ -529,6 +685,7 @@ function renderDet() {
   else h += '<div class="grp">'+items.map(x => '<div class="rw col"><div><span class="cd '+x.r.status+'"></span> <b>'+esc(x.ev.title)+'</b> <span class="mut">'+fmtSeg(x.r.s,x.r.e,x.r.wd)+(x.part?" (parte do evento)":"")+"</span></div>"
     + (x.ev.desc ? '<div class="mut dsc">'+esc(x.ev.desc)+"</div>" : "")
     + "<div>"+inlineRes(x.r)+'</div><div class="acts" style="margin-top:0"><button class="tx" data-edit="'+x.ev.id+'" type="button">Editar</button></div></div>').join("")+"</div>";
+  h += trSheetHtml(i);
   h += '<h2>Turno deste dia</h2><div class="grp"><div class="rw col"><span class="mut">Se o turno deste dia mudou, ajuste aqui. O restante continua automático.</span><div class="chips">'
     + ["","T","N","M","F"].map(o => '<button type="button" class="chip'+((ov[sel]||"")===o?" on":"")+'" data-o="'+o+'">'+(o?NAME[o]:"Automático")+"</button>").join("")+"</div></div></div>";
   $("#daybody").innerHTML = h;
@@ -571,11 +728,19 @@ function renderHome() {
     const rows = [["Se arrumar", a-pre()],["Pegar o ônibus", a-BUS],["Bater o crachá", a],["Sair da fábrica", b],["Chegar em casa", b+POS]];
     return t+rows.map(([l,v]) => '<div class="rw"><span><span class="cd" style="background:var(--'+c+');margin-right:10px"></span>'+l+'</span><span class="tm">'+tm(v)+"</span></div>").join("")+"</div>";
   };
-  $("#home").innerHTML = '<div class="grp pad"><div class="ln" style="margin-top:0">'+st+"</div></div>"
+  const trT = trDay(ti).filter(x => x.ss !== "skip").map(x => esc(x.h.name)+" "+x.x.st+"–"+x.x.en+(x.ss==="done"?" (feito)":"")).join(" · ");
+  const ws0 = mondayOf(ti);
+  const trh = TR.habits.length ? "<h2>Treinos da semana</h2><div class=\"grp\">"+TR.habits.map(h => {
+    const w = wkStats(h, ws0), nx = w.plan.map(i => dshortI(i)+" "+TR.plan[h.id][isoOf(i)].st).join(" · ");
+    return '<div class="rw col"><div><b>'+esc(h.name)+'</b> <span class="mut">'+w.done+" feitos · "+w.plan.length+" planejados · meta "+h.per+"</span></div>"
+      + (nx ? '<div class="mut">Próximos: '+nx+"</div>" : "")
+      + (w.short ? '<div class="par st">Faltam '+w.short+(w.short===1?" treino":" treinos")+": não há dia possível nesta semana.</div>" : "")+"</div>";
+  }).join("")+"</div>" : "";
+  $("#home").innerHTML = '<div class="grp pad"><div class="ln" style="margin-top:0">'+st+"</div>"+(trT ? '<div class="ln">Treino hoje: <b>'+trT+"</b></div>" : "")+"</div>"
     + '<div class="tiles">'+shTile(ti,"Hoje")+shTile(ti+1,"Amanhã")
     + tile("tB","Próxima folga",folBig,folSub,"folga")
     + tile("tP","Próximos 14 dias", n14+(n14===1?" evento":" eventos"), n14 ? (bad14 ? bad14+" com conflito" : "nenhum conflito") : "agenda livre","ev")+"</div>"
-    + dayGrp(ti,"Hoje") + dayGrp(ti+1,"Amanhã")
+    + trh + dayGrp(ti,"Hoje") + dayGrp(ti+1,"Amanhã")
     + "<h2>Próximos eventos</h2>"
     + (up.length ? '<div class="grp">'+up.slice(0,5).map(x => '<div class="rw col"><div><span class="cd '+x.r.status+'"></span> <b>'+esc(x.ev.title)+'</b></div><div class="mut">'+(x.r.wd ? "" : dshortI(Math.floor(x.r.s/1440))+" · ")+fmtSeg(x.r.s,x.r.e,x.r.wd)+"</div><div>"+inlineRes(x.r)+"</div></div>").join("")+"</div>" : '<div class="grp"><div class="rw"><span class="mut">Nenhum evento nos próximos 30 dias.</span></div></div>');
 }
@@ -599,8 +764,9 @@ function renderCfg() {
   $("#cysum").textContent = cfg.cycles.map((c,i) => "Ciclo "+(i+1)+": "+cyLen(c)+" dias").join(" · ")+" · sequência completa: "+PAT.length+" dias";
   const n = Object.keys(ov).length;
   $("#clrov").hidden = !n; $("#clrov").textContent = "Limpar ajustes manuais de dias ("+n+")";
+  renderTr();
 }
-const all = () => { renderIntro(); renderHome(); renderCal(); renderDet(); renderEvs(); renderCfg(); };
+const all = () => { replan(); renderIntro(); renderHome(); renderCal(); renderDet(); renderEvs(); renderCfg(); };
 
 // ---------- formulário de eventos (folha) ----------
 function setMode(m) {
@@ -682,6 +848,7 @@ $("#cal").addEventListener("touchend", e => {
 }, {passive:true});
 $("#daybody").onclick = e => {
   const ed = e.target.closest("[data-edit]"); if (ed) { openEv(ed.dataset.edit); return; }
+  const tt = e.target.closest("[data-tr]"); if (tt) { trAct(tt.dataset.tr); return; }
   const b = e.target.closest("[data-o]"); if (!b) return;
   if (b.dataset.o) ov[sel] = b.dataset.o; else delete ov[sel];
   save(); all();
@@ -741,6 +908,30 @@ $("#cyc").onclick = e => {
 };
 $("#addcy").onclick = () => { cfg.cycles.push({...cfg.cycles[cfg.cycles.length-1]}); $("#cymsg").textContent = ""; cfgChanged(); };
 $("#clrov").onclick = () => { ov = {}; save(); all(); };
+
+$("#trs").onchange = e => {
+  const t = e.target, id = t.dataset.th; if (!id) return;
+  const h = TR.habits.find(x => x.id === id); if (!h) return;
+  const f = t.dataset.f;
+  if (f === "name") h.name = t.value.trim() || h.name;
+  else if (f === "mode") h.mode = t.value;
+  else if (f === "tightM") h.tightM = t.checked;
+  else if (["start","end","pref","wFrom","wTo"].includes(f)) { if (t.value) h[f] = t.value; }
+  else { const v = Math.round(Number(t.value)), lim = {per:[1,7], dur:[15,240], margin:[0,120]}[f]; h[f] = Math.min(lim[1], Math.max(lim[0], Number.isFinite(v) ? v : lim[0])); }
+  if (h.mode === "fixed" && mins(h.end) <= mins(h.start)) h.end = fmt(mins(h.start)+60);
+  replan(); save(); all();
+};
+$("#trs").onclick = e => {
+  const dd = e.target.closest("[data-dh]");
+  if (dd) { const [id,d] = dd.dataset.dh.split("|"), h = TR.habits.find(x => x.id === id); if (h) { const n = Number(d), j = h.days.indexOf(n); if (j < 0) h.days.push(n); else h.days.splice(j,1); replan(); save(); all(); } return; }
+  const b = e.target.closest("[data-trdel]"); if (!b) return;
+  TR.habits = TR.habits.filter(x => x.id !== b.dataset.trdel); delete TR.plan[b.dataset.trdel];
+  replan(); save(); all();
+};
+$("#addtr").onclick = () => {
+  TR.habits.push({id:"h"+Date.now(), name:"Novo treino", per:2, mode:"flex", start:"17:00", end:"18:00", dur:60, pref:"18:00", wFrom:"06:00", wTo:"22:00", margin:10, tightM:true, days:[1,2,3,4,5], from:key(new Date())});
+  replan(); save(); all();
+};
 
 all();
 setInterval(renderHome, 60000);
